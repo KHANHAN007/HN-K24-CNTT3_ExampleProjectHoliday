@@ -1,0 +1,89 @@
+.app-footer {
+  background: #0B0D13;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 48px 0 24px;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-link {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 16px;
+}
+
+.footer-link-item {
+  cursor: pointer;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.3s;
+}
+
+.footer-link-item :hover {
+  color: #e50914;
+}
+
+.footer-logo {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-logo-social {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.platfromDownload {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-description {
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 16px;
+}
+
+
+.footer-contact {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer-contact span {
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.3s;
+}
+
+@media (max-width: 768px) {
+  .footer-bottom .ant-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}

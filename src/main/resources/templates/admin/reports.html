@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Báo cáo - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-reports-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Analytics</span>
+                <h2>Báo cáo doanh thu</h2>
+                <p class="admin-page-subtitle">Tổng hợp doanh thu, đơn hàng và hiệu suất theo phim/rạp.</p>
+            </div>
+            <div class="admin-page-actions">
+                <button class="btn btn-primary" type="button" data-print-page>Xuất báo cáo</button>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/reports}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Tên phim hoặc tên rạp"></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Tìm</button><a class="btn btn-outline-secondary" th:href="@{/admin/reports}">Xóa</a></div>
+            </form>
+        </div>
+        <div class="row g-3 stats-row">
+            <div class="col-12 col-sm-6 col-lg-3"><div class="stats-card stats-card-green"><div class="stat-label">Tổng doanh thu</div><div class="stat-value" th:text="|${#numbers.formatDecimal(totalRevenue ?: 0, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="stats-card stats-card-blue"><div class="stat-label">Tổng đơn hàng</div><div class="stat-value" th:text="${totalBookings}">0</div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="stats-card stats-card-gold"><div class="stat-label">Khách hàng</div><div class="stat-value" th:text="${totalCustomers}">0</div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="stats-card stats-card-red"><div class="stat-label">Tăng trưởng</div><div class="stat-value" th:text="|${growthRate}%|">0%</div></div></div>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-header"><div class="admin-card-title">Doanh thu theo phim</div></div>
+            <div class="admin-card-body overflow-auto">
+                <table class="table table-hover admin-table">
+                    <thead><tr><th>STT</th><th>Tên phim</th><th>Số vé bán</th><th>Doanh thu</th></tr></thead>
+                    <tbody>
+                    <tr th:each="row, stat : ${movieRevenue}">
+                        <td th:text="${stat.count}">1</td>
+                        <td th:text="${row.name}">Movie</td>
+                        <td th:text="${row.bookings}">0</td>
+                        <td th:text="|${#numbers.formatDecimal(row.revenue, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                    </tr>
+                    <tr th:if="${movieRevenue == null or #lists.isEmpty(movieRevenue)}"><td colspan="4" class="admin-empty-state">Chưa có dữ liệu</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-header"><div class="admin-card-title">Doanh thu theo rạp</div></div>
+            <div class="admin-card-body overflow-auto">
+                <table class="table table-hover admin-table">
+                    <thead><tr><th>STT</th><th>Tên rạp</th><th>Số vé bán</th><th>Doanh thu</th></tr></thead>
+                    <tbody>
+                    <tr th:each="row, stat : ${theaterRevenue}">
+                        <td th:text="${stat.count}">1</td>
+                        <td th:text="${row.name}">Theater</td>
+                        <td th:text="${row.bookings}">0</td>
+                        <td th:text="|${#numbers.formatDecimal(row.revenue, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                    </tr>
+                    <tr th:if="${theaterRevenue == null or #lists.isEmpty(theaterRevenue)}"><td colspan="4" class="admin-empty-state">Chưa có dữ liệu</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

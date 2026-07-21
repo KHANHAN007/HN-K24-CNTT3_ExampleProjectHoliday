@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #10141B;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f1f1f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e50914;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f40612;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #e50914;
+}
+
+.ant-layout {
+  background: #141414;
+}
+
+.ant-card {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ant-card-head {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ant-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ant-select-dropdown {
+  background: #1f1f1f;
+}
+
+.ant-picker-dropdown {
+  background: #1f1f1f;
+}
+
+.ant-message {
+  z-index: 99999;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.ant-spin-dot-item {
+  background-color: #e50914;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}

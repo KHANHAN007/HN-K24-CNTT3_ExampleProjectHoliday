@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Giá vé - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="news-page content-page ticket-price-page">
+        <div class="news-header content-hero">
+            <span class="content-kicker">Ticket pricing</span>
+            <h2>Giá vé</h2>
+            <p class="news-subtitle">Bảng giá tham khảo. Giá thực tế được áp dụng theo từng suất chiếu và loại ghế khi đặt vé.</p>
+        </div>
+
+        <section class="ticket-price-grid">
+            <div class="ticket-price-card">
+                <span>Ghế thường</span>
+                <strong th:text="${#numbers.formatDecimal(standardPrice, 0, 'COMMA', 0, 'POINT') + ' đ'}">80,000 đ</strong>
+                <p>Áp dụng cho ghế tiêu chuẩn trong phòng chiếu 2D.</p>
+            </div>
+            <div class="ticket-price-card ticket-price-card-featured">
+                <span>Ghế VIP</span>
+                <strong th:text="${#numbers.formatDecimal(vipPrice, 0, 'COMMA', 0, 'POINT') + ' đ'}">120,000 đ</strong>
+                <p>Ghế vị trí đẹp, không gian thoải mái hơn.</p>
+            </div>
+            <div class="ticket-price-card">
+                <span>Combo / ưu đãi</span>
+                <strong>Tuỳ chương trình</strong>
+                <p>Ưu đãi được hiển thị tại trang khuyến mãi hoặc khi thanh toán.</p>
+            </div>
+        </section>
+
+        <section class="admin-card ticket-price-policy">
+            <div class="admin-card-header">
+                <div>
+                    <span class="content-kicker">Lưu ý</span>
+                    <h3>Chính sách giá</h3>
+                </div>
+            </div>
+            <div class="admin-card-body">
+                <ul>
+                    <li>Giá có thể thay đổi theo rạp, định dạng, ngày chiếu và loại ghế.</li>
+                    <li>Suất chiếu đặc biệt, sự kiện hoặc phim lễ hội có thể có mức giá riêng.</li>
+                    <li>Vui lòng kiểm tra tổng tiền cuối cùng trước khi thanh toán.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-related" th:if="${showtimes != null and !#lists.isEmpty(showtimes)}">
+            <div class="section-header">
+                <h2 class="section-text">Suất chiếu tham khảo</h2>
+                <a th:href="@{/movies}" class="view-all-btn">Đặt vé</a>
+            </div>
+            <div class="ticket-showtime-list">
+                <a th:each="showtime : ${showtimes}" th:href="@{/booking/{id}(id=${showtime.id})}" class="ticket-showtime-item">
+                    <span th:text="${showtime.movie.title}">Phim</span>
+                    <strong th:text="${showtime.price != null ? #numbers.formatDecimal(showtime.price, 0, 'COMMA', 0, 'POINT') + ' đ' : '-'}">80,000 đ</strong>
+                    <small th:text="${#temporals.format(showtime.date, 'dd/MM/yyyy') + ' - ' + #temporals.format(showtime.time, 'HH:mm')}">09/05/2026 - 19:00</small>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

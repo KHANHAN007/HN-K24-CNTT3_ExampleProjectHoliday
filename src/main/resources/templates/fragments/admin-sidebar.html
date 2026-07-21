@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="admin-sider" th:fragment="sidebar">
+    <div class="admin-logo">
+        <div class="logo-icon">C</div>
+        <div class="logo-text">
+            <h2>Cinema Admin</h2>
+            <span>Studio Console</span>
+        </div>
+        <button class="admin-sidebar-close" type="button" data-admin-sidebar-close aria-label="Đóng menu">×</button>
+    </div>
+    <ul class="ant-menu ant-menu-dark">
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/dashboard')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/dashboard}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/dashboard')} ? ' active' : ''"><span class="menu-icon">▦</span><span>Dashboard</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/banners')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/banners}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/banners')} ? ' active' : ''"><span class="menu-icon">▧</span><span>Banners</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/news')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/news}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/news')} ? ' active' : ''"><span class="menu-icon">▨</span><span>News</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/promotions')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/promotions}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/promotions')} ? ' active' : ''"><span class="menu-icon">%</span><span>Promotions</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/ticket-prices')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/ticket-prices}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/ticket-prices')} ? ' active' : ''"><span class="menu-icon">₫</span><span>Ticket Prices</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/movies')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/movies}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/movies')} ? ' active' : ''"><span class="menu-icon">▣</span><span>Movies</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/genres')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/genres}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/genres')} ? ' active' : ''"><span class="menu-icon">◇</span><span>Genres</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/theaters')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/theaters}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/theaters')} ? ' active' : ''"><span class="menu-icon">⌖</span><span>Theaters</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/rooms')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/rooms}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/rooms')} ? ' active' : ''"><span class="menu-icon">▥</span><span>Rooms</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/showtimes')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/showtimes}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/showtimes')} ? ' active' : ''"><span class="menu-icon">◷</span><span>Showtimes</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/bookings')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/bookings}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/bookings')} ? ' active' : ''"><span class="menu-icon">☰</span><span>Bookings</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/users')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/users}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/users')} ? ' active' : ''"><span class="menu-icon">◎</span><span>Users</span></a>
+        </li>
+        <li class="ant-menu-item" th:classappend="${currentUri != null and currentUri.startsWith('/admin/reports')} ? ' admin-menu-active' : ''">
+            <a th:href="@{/admin/reports}" th:classappend="${currentUri != null and currentUri.startsWith('/admin/reports')} ? ' active' : ''"><span class="menu-icon">▤</span><span>Reports</span></a>
+        </li>
+    </ul>
+</aside>
+</body>
+</html>

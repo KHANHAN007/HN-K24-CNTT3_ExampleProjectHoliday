@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Đặt Vé - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-bookings-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Bookings</span>
+                <h2>Quản lý đặt vé</h2>
+                <p class="admin-page-subtitle">Theo dõi giao dịch vé, trạng thái thanh toán và thông tin suất chiếu.</p>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/bookings}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Mã booking, khách hàng, email, phim, ghế"></div>
+                <div class="admin-filter-field"><label class="form-label">Booking</label><select class="form-select" name="bookingStatus"><option value="">Tất cả</option><option value="PENDING" th:selected="${bookingStatusFilter == 'PENDING'}">Đang chờ</option><option value="PAID" th:selected="${bookingStatusFilter == 'PAID'}">Đã thanh toán</option><option value="CANCELLED" th:selected="${bookingStatusFilter == 'CANCELLED'}">Đã hủy</option><option value="FAILED" th:selected="${bookingStatusFilter == 'FAILED'}">Thất bại</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Thanh toán</label><select class="form-select" name="paymentStatus"><option value="">Tất cả</option><option value="PENDING" th:selected="${paymentStatusFilter == 'PENDING'}">Đang chờ</option><option value="SUCCESS" th:selected="${paymentStatusFilter == 'SUCCESS'}">Thành công</option><option value="FAILED" th:selected="${paymentStatusFilter == 'FAILED'}">Thất bại</option><option value="REFUNDED" th:selected="${paymentStatusFilter == 'REFUNDED'}">Hoàn tiền</option><option value="CANCELLED" th:selected="${paymentStatusFilter == 'CANCELLED'}">Đã hủy</option></select></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Lọc</button><a class="btn btn-outline-secondary" th:href="@{/admin/bookings}">Xóa lọc</a></div>
+            </form>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body overflow-auto">
+            <table class="table table-hover admin-table">
+                <thead>
+                <tr>
+                    <th>Mã booking</th>
+                    <th>Khách hàng</th>
+                    <th>Phim</th>
+                    <th>Suất chiếu</th>
+                    <th>Ghế</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày đặt</th>
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.bookingCode}">BK000001</td>
+                    <td th:text="${booking.user != null ? booking.user.fullName : '-'}">Nguyễn Văn A</td>
+                    <td th:text="${booking.showtime != null && booking.showtime.movie != null ? booking.showtime.movie.title : '-'}">Movie</td>
+                    <td th:text="${booking.showtime != null && booking.showtime.date != null && booking.showtime.time != null ? #temporals.format(booking.showtime.date, 'dd/MM/yyyy') + ' ' + #temporals.format(booking.showtime.time, 'HH:mm') : '-'}">08/05/2026 20:00</td>
+                    <td th:text="${booking.seatIds != null ? #strings.listJoin(booking.seatIds, ', ') : ''}">A1, A2</td>
+                    <td th:text="|${#numbers.formatDecimal(booking.totalPrice ?: 0, 0, 'POINT', 0, 'COMMA')} đ|">100.000 đ</td>
+                    <td>
+                        <span class="ant-tag"
+                              th:classappend="${booking.paymentStatus != null ? (booking.paymentStatus.name() == 'SUCCESS' ? ' tag-green' : (booking.paymentStatus.name() == 'REFUNDED' ? ' tag-blue' : (booking.paymentStatus.name() == 'FAILED' ? ' tag-red' : ' tag-gold'))) : ' tag-gold'}"
+                              th:text="${booking.paymentStatus != null ? (booking.paymentStatus.name() == 'SUCCESS' ? 'Thành công' : (booking.paymentStatus.name() == 'REFUNDED' ? 'Hoàn tiền' : (booking.paymentStatus.name() == 'FAILED' ? 'Thất bại' : (booking.paymentStatus.name() == 'CANCELLED' ? 'Đã hủy' : 'Đang chờ')))) : 'Đang chờ'}">Đang chờ</span>
+                    </td>
+                    <td>
+                        <span class="ant-tag"
+                              th:classappend="${booking.bookingStatus != null ? (booking.bookingStatus.name() == 'PAID' ? ' tag-green' : (booking.bookingStatus.name() == 'CANCELLED' ? ' tag-red' : ' tag-gold')) : ' tag-gold'}"
+                              th:text="${booking.bookingStatus != null ? (booking.bookingStatus.name() == 'PAID' ? 'Đã thanh toán' : (booking.bookingStatus.name() == 'CANCELLED' ? 'Đã hủy' : (booking.bookingStatus.name() == 'FAILED' ? 'Thất bại' : 'Đang chờ'))) : 'Đang chờ'}">Đang chờ</span>
+                    </td>
+                    <td th:text="${booking.bookingDate != null ? #temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm') : '-'}">08/05/2026 10:00</td>
+                    <td><a class="btn btn-primary btn-sm" th:href="@{/admin/bookings/{id}(id=${booking.id})}">Chi tiết</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(bookings)}">
+                    <td colspan="10" class="admin-empty-state">Chưa có booking nào</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/bookings')}"></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

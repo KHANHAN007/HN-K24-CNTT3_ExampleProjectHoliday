@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Thanh toán thất bại - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-result">
+                        <div class="ant-result-icon success-icon">!</div>
+                        <h2>Thanh toán không thành công</h2>
+                        <p th:text="${errorMessage ?: 'Giao dịch chưa được ghi nhận. Vui lòng kiểm tra lại ghế và thử thanh toán lại.'}">
+                            Giao dịch chưa được ghi nhận. Vui lòng kiểm tra lại ghế và thử thanh toán lại.
+                        </p>
+                        <div class="success-actions">
+                            <a class="ant-btn" th:href="@{/movies}">⌂ Về danh sách phim</a>
+                            <a class="ant-btn ant-btn-primary" th:href="@{/payment}">↻ Thử lại thanh toán</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

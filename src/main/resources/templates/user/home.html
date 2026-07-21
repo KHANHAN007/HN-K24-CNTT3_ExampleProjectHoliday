@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Trang chủ - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="home-page">
+        <section class="hero-section">
+            <div class="hero-carousel carousel">
+                <div th:each="banner, stat : ${banners}" class="hero-slide carousel-item" th:classappend="${stat.first} ? ' active'">
+                    <div class="slide-elements" th:if="${banner.type == 'event'}">
+                        <div class="background-fade" th:style="|background-image:url(${banner.displayImageUrl})|"></div>
+                        <div class="cover-fade">
+                            <div class="cover-image">
+                                <img th:src="@{${banner.displayImageUrl}}" alt="Banner" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="hero-vignette"></div>
+                    </div>
+
+                    <div class="slide-elements" th:if="${banner.type == 'movie' and banner.movie != null}">
+                        <div class="background-fade" th:style="|background-image:url(${banner.displayImageUrl})|"></div>
+                        <div class="cover-fade">
+                            <div class="cover-image">
+                                <img th:src="@{${banner.displayImageUrl}}" th:alt="${banner.movie.title}" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="hero-vignette"></div>
+                        <div class="safe-area">
+                            <div class="slide-content">
+                                <div class="media-item">
+                                    <a th:if="${banner.movie.logoUrl != null and !banner.movie.logoUrl.isBlank()}"
+                                       class="media-title-image"
+                                       th:href="@{/movies/{id}(id=${banner.movie.id})}">
+                                        <img th:src="${banner.movie.logoUrl}" th:alt="${banner.movie.title}" loading="lazy">
+                                    </a>
+                                    <h3 th:unless="${banner.movie.logoUrl != null and !banner.movie.logoUrl.isBlank()}" class="media-title">
+                                        <a th:href="@{/movies/{id}(id=${banner.movie.id})}" th:text="${banner.movie.title}">Movie</a>
+                                    </h3>
+                                    <h3 class="media-alias-title" th:if="${banner.movie.englishTitle}">
+                                        <a th:href="@{/movies/{id}(id=${banner.movie.id})}" th:text="${banner.movie.englishTitle}">English</a>
+                                    </h3>
+                                    <div class="hl-tags">
+                                        <div class="tag-imdb"><span th:text="${banner.movie.rating ?: '8.5'}">8.5</span></div>
+                                        <div class="tag-classic"><span th:text="${#temporals.format(banner.movie.releaseDate, 'yyyy')}">2024</span></div>
+                                        <div class="tag-classic"><span th:text="|${banner.movie.duration}p|">120p</span></div>
+                                    </div>
+                                    <div class="description lim-3" th:text="${banner.movie.description}">Description</div>
+                                    <div class="touch">
+                                        <button th:if="${banner.movie.trailerUrl != null and !#strings.isEmpty(banner.movie.trailerUrl)}"
+                                                type="button"
+                                                class="button-play"
+                                                data-trailer-button
+                                                th:data-trailer-url="${banner.movie.trailerUrl}">▶</button>
+                                        <a th:unless="${banner.movie.trailerUrl != null and !#strings.isEmpty(banner.movie.trailerUrl)}" class="button-play" th:href="@{/movies/{id}(id=${banner.movie.id})}">▶</a>
+                                        <div class="touch-group">
+                                            <form th:action="@{/favorites/movies/{id}/toggle(id=${banner.movie.id})}" method="post" class="favorite-inline-form" data-favorite-form>
+                                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                                <button type="submit"
+                                                        class="item touch-divider favorite-button"
+                                                        th:classappend="${favoriteMovieIds != null and favoriteMovieIds.contains(banner.movie.id)} ? ' favorite-active'"
+                                                        th:title="${favoriteMovieIds != null and favoriteMovieIds.contains(banner.movie.id)} ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'"
+                                                        th:text="${favoriteMovieIds != null and favoriteMovieIds.contains(banner.movie.id)} ? '♥' : '♡'">♡</button>
+                                            </form>
+                                            <a class="item" th:href="@{/movies/{id}(id=${banner.movie.id})}" title="Xem thông tin phim">i</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-thumbnails">
+                <div class="thumbnails-container">
+                    <div th:each="banner, stat : ${banners}" class="thumbnail-item" th:classappend="${stat.first} ? ' active'">
+                        <img th:if="${banner.type == 'movie' and banner.movie != null}" th:src="@{${banner.movie.posterUrl}}" th:alt="${banner.movie.title}">
+                        <img th:if="${banner.type == 'event'}" th:src="@{${banner.imageUrl}}" alt="Banner">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section movies-section">
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <div class="main-content">
+                        <div class="movies-list">
+                            <div class="section-header">
+                                <h2 class="section-text"><span class="section-icon"></span> Phim đang chiếu</h2>
+                                <a th:href="@{/movies}" class="view-all-btn">Xem tất cả</a>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-6 col-sm-4 col-md-3" th:each="movie : ${nowShowingMovies}">
+                                    <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="movies-list" th:if="${!comingSoonMovies.isEmpty()}">
+                            <div class="section-header">
+                                <h2 class="section-text"><span class="section-icon"></span> Phim sắp chiếu</h2>
+                                <a th:href="@{/movies(status='coming-soon')}" class="view-all-btn">Xem tất cả</a>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-6 col-sm-4 col-md-3" th:each="movie : ${comingSoonMovies}">
+                                    <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <aside class="sidebar">
+                        <div class="section-header">
+                            <h2 class="section-text">Khuyến mãi</h2>
+                            <a th:href="@{/promotions}" class="view-all-btn">Xem tất cả</a>
+                        </div>
+                        <div class="section-list">
+                            <a class="section-card" th:each="promo : ${promotions}" th:href="@{/promotions/{id}(id=${promo.id})}" th:title="${promo.title}">
+                                <img th:if="${promo.imageUrl != null and !promo.imageUrl.isBlank()}" th:src="${promo.imageUrl}" th:alt="${promo.title}">
+                                <span th:unless="${promo.imageUrl != null and !promo.imageUrl.isBlank()}" class="section-card-placeholder" th:text="${promo.title}">Khuyến mãi</span>
+                            </a>
+                        </div>
+
+                        <div class="section-header section-header-spaced">
+                            <h2 class="section-text">Sự kiện</h2>
+                            <a th:href="@{/news}" class="view-all-btn">Xem tất cả</a>
+                        </div>
+                        <div class="section-list">
+                            <a class="section-card" th:each="item : ${news}" th:href="@{/news/{slug}(slug=${item.slug})}" th:title="${item.title}">
+                                <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}" th:src="${item.imageUrl}" th:alt="${item.title}">
+                                <span th:unless="${item.imageUrl != null and !item.imageUrl.isBlank()}" class="section-card-placeholder" th:text="${item.title}">Tin tức</span>
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

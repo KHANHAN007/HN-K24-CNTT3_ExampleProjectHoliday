@@ -1,0 +1,252 @@
+
+.admin-movies-page {
+  padding: 0;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(229, 9, 20, 0.2);
+  border-radius: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #e50914;
+  text-shadow: 0 2px 10px rgba(229, 9, 20, 0.3);
+}
+
+/* Table Styles */
+.admin-movies-page .ant-table {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(229, 9, 20, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.admin-movies-page .ant-table-thead > tr > th {
+  background: rgba(229, 9, 20, 0.1);
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(229, 9, 20, 0.3);
+  padding: 16px;
+}
+
+.admin-movies-page .ant-table-tbody > tr {
+  background: transparent;
+  transition: all 0.3s;
+}
+
+.admin-movies-page .ant-table-tbody > tr:hover {
+  background: rgba(229, 9, 20, 0.1) !important;
+}
+
+.admin-movies-page .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 16px;
+}
+
+.admin-movies-page .ant-table-pagination {
+  padding: 16px;
+}
+
+.admin-movies-page .ant-pagination-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-movies-page .ant-pagination-item a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.admin-movies-page .ant-pagination-item-active {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.admin-movies-page .ant-pagination-item-active a {
+  color: #fff;
+}
+
+/* Movie Poster */
+.movie-poster-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.movie-poster-cell img {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Tags */
+.admin-movies-page .ant-tag {
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 500;
+  border: none;
+}
+
+.admin-movies-page .ant-tag-success {
+  background: rgba(82, 196, 26, 0.2);
+  color: #52c41a;
+  border: 1px solid rgba(82, 196, 26, 0.3);
+}
+
+.admin-movies-page .ant-tag-processing {
+  background: rgba(24, 144, 255, 0.2);
+  color: #1890ff;
+  border: 1px solid rgba(24, 144, 255, 0.3);
+}
+
+.admin-movies-page .ant-tag-error {
+  background: rgba(245, 34, 45, 0.2);
+  color: #f5222d;
+  border: 1px solid rgba(245, 34, 45, 0.3);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons .ant-btn {
+  border-radius: 8px;
+}
+
+.action-buttons .ant-btn-primary {
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.action-buttons .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #f40612 0%, #c20810 100%);
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.4);
+  transform: translateY(-2px);
+}
+
+.action-buttons .ant-btn-default {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.action-buttons .ant-btn-default:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Modal Styles */
+.admin-movies-page .ant-modal-content {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 1px solid rgba(229, 9, 20, 0.2);
+}
+
+.admin-movies-page .ant-modal-header {
+  background: rgba(229, 9, 20, 0.1);
+  border-bottom: 1px solid rgba(229, 9, 20, 0.2);
+}
+
+.admin-movies-page .ant-modal-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.admin-movies-page .ant-modal-close-x {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-movies-page .ant-modal-close-x:hover {
+  color: #e50914;
+}
+
+/* Form Styles */
+.admin-movies-page .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.admin-movies-page .ant-input,
+.admin-movies-page .ant-input-number,
+.admin-movies-page .ant-picker,
+.admin-movies-page .ant-select-selector {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.admin-movies-page .ant-input:hover,
+.admin-movies-page .ant-input-number:hover,
+.admin-movies-page .ant-picker:hover,
+.admin-movies-page .ant-select-selector:hover {
+  border-color: rgba(229, 9, 20, 0.5) !important;
+}
+
+.admin-movies-page .ant-input:focus,
+.admin-movies-page .ant-input-number:focus,
+.admin-movies-page .ant-picker:focus,
+.admin-movies-page .ant-select-focused .ant-select-selector {
+  border-color: #e50914 !important;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.1) !important;
+}
+
+.admin-movies-page .ant-select-arrow,
+.admin-movies-page .ant-picker-suffix {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-movies-page .ant-input-number-handler-wrap {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-movies-page .ant-select-dropdown {
+  background: #1a1a1a;
+  border: 1px solid rgba(229, 9, 20, 0.2);
+}
+
+.admin-movies-page .ant-select-item {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.admin-movies-page .ant-select-item-option-selected {
+  background: rgba(229, 9, 20, 0.2);
+  color: #e50914;
+}
+
+.admin-movies-page .ant-select-item-option-active {
+  background: rgba(229, 9, 20, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .page-header h2 {
+    font-size: 22px;
+  }
+  
+  .action-buttons {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer class="app-footer" th:fragment="footer">
+    <div class="footer-container">
+        <div class="footer-link">
+            <a class="footer-link-item" href="#">Chính sách</a>
+            <a class="footer-link-item" th:href="@{/movies}">Lịch chiếu</a>
+            <a class="footer-link-item" th:href="@{/news}">Tin tức</a>
+            <a class="footer-link-item" th:href="@{/ticket-price}">Giá vé</a>
+            <a class="footer-link-item" href="#">Hỏi đáp</a>
+            <a class="footer-link-item" href="#">Liên hệ</a>
+        </div>
+        <div class="footer-logo">
+            <div class="footer-logo-social">
+                <a href="https://www.facebook.com/chieuphimquocgiavn/?locale=vi_VN" target="_blank" class="logo-social" rel="noopener">
+                    <span class="footer-social-icon footer-facebook-icon">f</span>
+                </a>
+                <a href="https://oa.zalo.me/ttcpqg" target="_blank" rel="noopener"><img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/zalo.png" alt="Zalo" class="footer-zalo-logo"></a>
+                <a href="https://www.youtube.com/@TrungtamChieuphimQuocgiaNCC" target="_blank" class="logo-social" rel="noopener">
+                    <span class="footer-social-icon footer-youtube-icon">▶</span>
+                </a>
+            </div>
+            <div class="platfromDownload">
+                <a href="https://play.google.com/store/apps/details?id=vn.com.chieuphimquocgia.app&hl=en_US" target="_blank" rel="noopener"><img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/googleplay.png" alt="Google Play" class="footer-store-logo footer-google-play-logo"></a>
+                <a href="https://apps.apple.com/vn/app/chi%E1%BA%BFu-phim-qu%E1%BB%91c-gia-ncc/id6446946150" target="_blank" rel="noopener"><img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/appstore.png" alt="App Store" class="footer-store-logo footer-app-store-logo"></a>
+                <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/bocongthuong.png" alt="Bộ Công Thương" class="footer-store-logo footer-cert-logo">
+            </div>
+        </div>
+        <div class="footer-contact">
+            <span>Cơ quan chủ quản: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</span>
+            <span>Bản quyền thuộc Trung tâm Chiếu phim Quốc gia.</span>
+            <span>Giấy phép số: 224/GP- TTĐT ngày 31/8/2010 - Chịu trách nhiệm: Vũ Đức Tùng – Giám đốc.</span>
+            <span>Địa chỉ: 87 Láng Hạ, Quận Ba Đình, Tp. Hà Nội - Điện thoại: 024.35141791</span>
+            <span>© 2023 By NCC - All rights reserved.</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

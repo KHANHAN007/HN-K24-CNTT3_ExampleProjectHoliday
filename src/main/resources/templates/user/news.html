@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Tin tức - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="news-page content-page">
+        <div class="news-header content-hero">
+            <h2>Tin tức & sự kiện</h2>
+            <p class="news-subtitle">Cập nhật phim mới, hậu trường, sự kiện rạp và thông tin điện ảnh nổi bật.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4" th:each="item : ${news}">
+                <article class="news-card">
+                    <a th:href="@{/news/{slug}(slug=${item.slug})}" class="news-cover">
+                        <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}" th:src="${item.imageUrl}" th:alt="${item.title}">
+                        <div th:unless="${item.imageUrl != null and !item.imageUrl.isBlank()}" class="content-placeholder">NCC</div>
+                        <span class="news-category ant-tag tag-red" th:text="${item.category ?: 'Tin tức'}">Tin tức</span>
+                    </a>
+                    <div class="news-content">
+                        <h3 class="news-title">
+                            <a th:href="@{/news/{slug}(slug=${item.slug})}" th:text="${item.title}">Tin tức</a>
+                        </h3>
+                        <p class="news-excerpt" th:text="${item.summary ?: item.content}">Tóm tắt</p>
+                        <div class="news-meta">
+                            <span class="meta-item" th:text="${item.publishDate != null ? #temporals.format(item.publishDate, 'dd/MM/yyyy') : 'NCC Cinema'}">09/05/2026</span>
+                            <span class="meta-item" th:text="|${item.views ?: 0} lượt xem|">0 lượt xem</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12" th:if="${news == null or #lists.isEmpty(news)}">
+                <div class="content-empty">Chưa có tin tức được xuất bản.</div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

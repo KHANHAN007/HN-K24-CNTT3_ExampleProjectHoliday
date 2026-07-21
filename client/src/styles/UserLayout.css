@@ -1,0 +1,29 @@
+.user-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #10141b;
+}
+
+.user-content {
+  flex: 1;
+  background: #10141B;
+  padding: 0;
+  min-height: calc(100vh - 64px - 200px);
+}
+
+.user-content:not(:has(.home-page, .movie-detail-page, .login-container, .register-container)) {
+  padding-top: 64px;
+}
+.auth-result-page{
+  padding: 24px;
+  border-radius: 28px;
+  background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px;
+  }
+}

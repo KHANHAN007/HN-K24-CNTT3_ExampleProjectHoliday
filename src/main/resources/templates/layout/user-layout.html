@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${pageTitle}">NCC Cinema</title>
+    <link rel="stylesheet" th:href="@{/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/App.css}">
+    <link rel="stylesheet" th:href="@{/css/Header.css}">
+    <link rel="stylesheet" th:href="@{/css/Footer.css}">
+    <link rel="stylesheet" th:href="@{/css/MainLayout.css}">
+    <link rel="stylesheet" th:href="@{/css/UserLayout.css}">
+    <link rel="stylesheet" th:href="@{/css/HomePage.css}">
+    <link rel="stylesheet" th:href="@{/css/MovieCard.css}">
+    <link rel="stylesheet" th:href="@{/css/MoviesPage.css}">
+    <link rel="stylesheet" th:href="@{/css/MovieDetailPage.css}">
+    <link rel="stylesheet" th:href="@{/css/CinemasPage.css}">
+    <link rel="stylesheet" th:href="@{/css/NewsPage.css}">
+    <link rel="stylesheet" th:href="@{/css/LoginPage.css}">
+    <link rel="stylesheet" th:href="@{/css/RegisterPage.css}">
+    <link rel="stylesheet" th:href="@{/css/LoginRequiredModal.css}">
+    <link rel="stylesheet" th:href="@{/css/BookingPage.css}">
+    <link rel="stylesheet" th:href="@{/css/SeatMap.css}">
+    <link rel="stylesheet" th:href="@{/css/PaymentPage.css}">
+    <link rel="stylesheet" th:href="@{/css/PaymentSuccessPage.css}">
+    <link rel="stylesheet" th:href="@{/css/TicketDisplay.css}">
+    <link rel="stylesheet" th:href="@{/css/ProfilePage.css}">
+    <link rel="stylesheet" th:href="@{/css/cinema-thymeleaf.css}">
+</head>
+<body>
+<div class="user-layout ant-layout">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+    <main class="user-content" th:replace="${content}"></main>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/modal :: flashModal}"></div>
+</div>
+<script th:src="@{/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/header.js}"></script>
+<script th:src="@{/js/auth.js}"></script>
+<script th:src="@{/js/booking.js}"></script>
+<script th:src="@{/js/favorites.js}"></script>
+<script th:src="@{/js/trailer.js}"></script>
+<script th:src="@{/js/home.js}"></script>
+</body>
+</html>

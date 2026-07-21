@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|Chi tiết vé ${booking.bookingCode}|">Chi tiết vé</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="success-actions" style="justify-content: space-between;">
+                        <a class="ant-btn" th:href="@{/user/bookings}">← Quay lại lịch sử vé</a>
+                        <form th:if="${booking.bookingStatus.name() == 'PAID'}"
+                              th:action="@{/user/bookings/{id}/cancel(id=${booking.id})}"
+                              method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="ant-btn" type="submit">Hủy vé</button>
+                        </form>
+                    </div>
+
+                    <div id="digital-ticket" class="ticket-display">
+                        <div class="digital-ticket-card ant-card">
+                            <div class="ant-card-body">
+                                <div class="ticket-header">
+                                    <div class="ticket-logo"><h2>CINEMA BOOKING</h2></div>
+                                    <span class="ant-tag tag-green" th:if="${booking.bookingStatus.name() == 'PAID'}">Đã thanh toán</span>
+                                    <span class="ant-tag tag-red" th:if="${booking.bookingStatus.name() == 'CANCELLED'}">Đã hủy</span>
+                                    <span class="ant-tag tag-gold" th:if="${booking.bookingStatus.name() == 'PENDING'}">Chờ xử lý</span>
+                                </div>
+
+                                <hr>
+
+                                <div class="ticket-content">
+                                    <div class="ticket-movie-section">
+                                        <img th:src="@{${booking.showtime.movie.posterUrl}}" th:alt="${booking.showtime.movie.title}" class="ticket-poster">
+                                        <div class="ticket-movie-info">
+                                            <h2 class="movie-title" th:text="${booking.showtime.movie.title}">Tên phim</h2>
+                                            <div class="ticket-tags">
+                                                <span class="ant-tag tag-blue" th:text="${booking.showtime.format}">2D</span>
+                                                <span class="ant-tag" th:text="|${booking.showtime.movie.duration} phút|">120 phút</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+
+                                    <div class="ticket-details">
+                                        <div class="detail-row"><span class="detail-label"><strong>Người đặt:</strong></span><span class="detail-value" th:text="${booking.user.fullName}">User</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Email:</strong></span><span class="detail-value" th:text="${booking.user.email}">Email</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Mã đặt vé:</strong></span><span class="detail-value booking-code" th:text="${booking.bookingCode}">BK</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Ngày đặt:</strong></span><span class="detail-value" th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">Date</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Ngày chiếu:</strong></span><span class="detail-value" th:text="${#temporals.format(booking.showtime.date, 'dd/MM/yyyy')}">Date</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Giờ chiếu:</strong></span><span class="detail-value" th:text="${#temporals.format(booking.showtime.time, 'HH:mm')}">Time</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Rạp:</strong></span><span class="detail-value" th:text="${booking.showtime.theater.name}">Rạp</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Phòng chiếu:</strong></span><span class="detail-value" th:text="${booking.showtime.screen.name}">Phòng</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Ghế:</strong></span><span class="detail-value" th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Phương thức thanh toán:</strong></span><span class="detail-value" th:text="${booking.paymentMethod != null ? booking.paymentMethod : 'Chưa cập nhật'}">VnPay</span></div>
+                                        <div class="detail-row"><span class="detail-label"><strong>Trạng thái thanh toán:</strong></span><span class="detail-value" th:text="${booking.paymentStatus}">SUCCESS</span></div>
+                                        <div class="detail-row total-price"><span class="detail-label"><strong>Tổng tiền:</strong></span><span class="detail-value price" th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} đ|">0 đ</span></div>
+                                        <div class="detail-row" th:if="${booking.cancelledAt != null}"><span class="detail-label"><strong>Thời gian hủy:</strong></span><span class="detail-value" th:text="${#temporals.format(booking.cancelledAt, 'dd/MM/yyyy HH:mm')}">Cancelled</span></div>
+                                        <div class="detail-row" th:if="${booking.refundAmount != null}"><span class="detail-label"><strong>Hoàn tiền:</strong></span><span class="detail-value" th:text="|${#numbers.formatDecimal(booking.refundAmount, 0, 'POINT', 0, 'COMMA')} đ|">0 đ</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

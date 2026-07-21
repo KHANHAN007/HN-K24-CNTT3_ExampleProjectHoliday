@@ -1,0 +1,325 @@
+.payment-container {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  width: min(1680px, calc(100vw - 72px));
+  margin: 72px auto 56px;
+  gap: 24px;
+}
+
+.information {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.information-movie {
+  color: #F8FAFC;
+  text-align: center;
+  font-family: 'montserrat', sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.payment-method-card {
+  background: #1A1D23;
+  width: 410px;
+  flex: 0 0 410px;
+  border-radius: 12px;
+  border: none;
+}
+
+.booking-summary-card {
+  background: #1A1D23;
+  border-radius: 12px;
+  border: none;
+  width: min(900px, 100%);
+  min-width: 0;
+}
+
+.title {
+  color: #F8FAFC !important;
+  font-family: 'montserrat', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.summary-col {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  gap: 250px;
+}
+
+.table-payInfo-row1 {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #FFF;
+  font-family: 'montserrat', sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid #5D6A81;
+  padding: 8px 24px;
+}
+
+.table-payInfo-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #FFF;
+  font-family: 'montserrat', sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid #5D6A81;
+  padding: 8px 24px;
+}
+
+.payment-method-card .ant-card-head-title,
+.booking-summary-card .ant-card-head-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.payment-options {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.payment-option {
+  height: auto !important;
+  padding: 0 !important;
+  border: 1px solid #94A3B8 !important;
+  background: transparent;
+  border-radius: 12px;
+}
+
+.payment-option:hover {
+  border-color: #e50914 !important;
+}
+
+.payment-option.ant-radio-button-wrapper-checked {
+  border-color: #e50914 !important;
+  background: transparent !important;
+  /* background: rgba(229, 9, 20, 0.1) !important; */
+}
+
+.payment-option-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  position: relative;
+}
+
+.payment-check {
+  border-radius: 12px;
+  border: 1px solid #94A3B8;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+}
+
+.payment-check:hover {
+  border-color: #e50914;
+}
+
+.payment-check.active {
+  border-color: #e50914;
+  background-image: url('https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/tick-circle.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.payment-icon {
+  font-size: 32px;
+  color: #e50914;
+}
+
+.payment-icon img {
+  object-fit: contain;
+}
+
+.payment-check-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 24px;
+  color: #e50914;
+  animation: checkmark-appear 0.3s ease-in-out;
+}
+
+.btn-payment {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-payment-button {
+  border-radius: 9999px;
+  background: linear-gradient(244deg, #FE6969 0%, #E30713 100%);
+}
+
+.btn-payment-back {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.btn-payment-back:hover {
+  background-color: transparent !important;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
+  border: 1px solid #EF4444;
+}
+
+@keyframes checkmark-appear {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.payment-info {
+  flex: 1;
+  text-align: left;
+}
+
+.payment-label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.payment-description {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+
+.payment-note {
+  background: rgba(229, 9, 20, 0.1);
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 3px solid #e50914;
+}
+
+.booking-summary-card .summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.booking-summary-card .summary-section strong {
+  color: #F8FAFC;
+  font-family: 'montserrat', sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.booking-summary-card .ant-typography {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.seats-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(229, 9, 20, 0.1);
+  border-radius: 4px;
+  border-left: 3px solid #e50914;
+}
+
+.total-section {
+  background: rgba(229, 9, 20, 0.1);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-page .ant-btn-primary {
+  background: #e50914;
+  border-color: #e50914;
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.payment-page .ant-btn-primary:hover:not(:disabled) {
+  background: #f40612;
+  border-color: #f40612;
+}
+
+.payment-page .ant-btn {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+@media (max-width: 992px) {
+  .payment-container {
+    width: min(100vw - 32px, 760px);
+    flex-direction: column;
+    margin-top: 48px;
+  }
+
+  .payment-method-card {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .booking-summary-card {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-option-content {
+    padding: 16px;
+  }
+}

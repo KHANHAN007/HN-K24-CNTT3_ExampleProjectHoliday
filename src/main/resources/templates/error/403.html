@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Không có quyền truy cập - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-result">
+                        <div class="ant-result-icon success-icon">403</div>
+                        <h2>Không có quyền truy cập</h2>
+                        <p th:text="${message ?: errorMessage ?: 'Bạn không có quyền truy cập trang này.'}">Bạn không có quyền truy cập trang này.</p>
+                        <div class="success-actions">
+                            <a class="ant-btn" th:href="@{/}">Về trang chủ</a>
+                            <a class="ant-btn ant-btn-primary" th:href="@{/login}">Đăng nhập</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

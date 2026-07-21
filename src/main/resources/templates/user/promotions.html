@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Khuyến mãi - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="news-page content-page promotions-page">
+        <div class="news-header content-hero">
+            <span class="content-kicker">Ưu đãi thành viên</span>
+            <h2>Khuyến mãi</h2>
+            <p class="news-subtitle">Những ưu đãi mới nhất cho vé xem phim, combo bắp nước và sự kiện tại NCC Cinema.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-4" th:each="promotion : ${promotions}">
+                <article class="promotion-card">
+                    <a th:href="@{/promotions/{id}(id=${promotion.id})}" class="promotion-image">
+                        <img th:if="${promotion.imageUrl != null and !promotion.imageUrl.isBlank()}" th:src="${promotion.imageUrl}" th:alt="${promotion.title}">
+                        <div th:unless="${promotion.imageUrl != null and !promotion.imageUrl.isBlank()}" class="content-placeholder">NCC</div>
+                    </a>
+                    <div class="promotion-content">
+                        <div class="promotion-discount">
+                            <span th:if="${promotion.discountType == 'percent'}" th:text="|Giảm ${promotion.discount ?: 0}%|">Giảm 10%</span>
+                            <span th:if="${promotion.discountType == 'amount'}" th:text="${'Giảm ' + #numbers.formatDecimal(promotion.discount ?: 0, 0, 'COMMA', 0, 'POINT') + ' đ'}">Giảm 50,000 đ</span>
+                            <span th:if="${promotion.discountType == 'gift'}">Quà tặng</span>
+                        </div>
+                        <h3><a th:href="@{/promotions/{id}(id=${promotion.id})}" th:text="${promotion.title}">Khuyến mãi</a></h3>
+                        <p th:text="${promotion.description ?: 'Ưu đãi đang được áp dụng tại NCC Cinema.'}">Mô tả</p>
+                        <div class="promotion-meta">
+                            <span th:text="${promotion.validFrom != null ? #temporals.format(promotion.validFrom, 'dd/MM/yyyy') : 'Hôm nay'}">09/05/2026</span>
+                            <span th:text="${promotion.validTo != null ? #temporals.format(promotion.validTo, 'dd/MM/yyyy') : 'Không giới hạn'}">31/05/2026</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12" th:if="${promotions == null or #lists.isEmpty(promotions)}">
+                <div class="content-empty">Hiện chưa có khuyến mãi đang chạy.</div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

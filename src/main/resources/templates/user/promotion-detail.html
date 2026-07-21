@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${promotion.title + ' - NCC Cinema'}">Khuyến mãi - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="news-page content-page promotion-detail-page">
+        <a class="content-back-link" th:href="@{/promotions}">← Quay lại khuyến mãi</a>
+        <section class="promotion-detail-hero">
+            <div class="promotion-detail-copy">
+                <span class="content-kicker">Khuyến mãi</span>
+                <h1 th:text="${promotion.title}">Ưu đãi</h1>
+                <p th:text="${promotion.description}">Mô tả khuyến mãi</p>
+                <div class="promotion-discount promotion-detail-discount">
+                    <span th:if="${promotion.discountType == 'percent'}" th:text="|Giảm ${promotion.discount ?: 0}%|">Giảm 10%</span>
+                    <span th:if="${promotion.discountType == 'amount'}" th:text="${'Giảm ' + #numbers.formatDecimal(promotion.discount ?: 0, 0, 'COMMA', 0, 'POINT') + ' đ'}">Giảm 50,000 đ</span>
+                    <span th:if="${promotion.discountType == 'gift'}">Quà tặng</span>
+                </div>
+            </div>
+            <img th:if="${promotion.imageUrl != null and !promotion.imageUrl.isBlank()}" th:src="${promotion.imageUrl}" th:alt="${promotion.title}">
+        </section>
+
+        <section class="content-detail-grid">
+            <div class="content-detail-card">
+                <span>Thời gian áp dụng</span>
+                <strong th:text="${promotion.validFrom != null ? #temporals.format(promotion.validFrom, 'dd/MM/yyyy HH:mm') : 'Bắt đầu ngay'}">Bắt đầu</strong>
+                <strong th:text="${promotion.validTo != null ? #temporals.format(promotion.validTo, 'dd/MM/yyyy HH:mm') : 'Không giới hạn'}">Kết thúc</strong>
+            </div>
+            <div class="content-detail-card content-detail-card-wide">
+                <span>Điều kiện</span>
+                <p th:text="${promotion.terms ?: 'Vui lòng kiểm tra chi tiết ưu đãi tại quầy hoặc trong quá trình đặt vé.'}">Điều kiện</p>
+            </div>
+        </section>
+
+        <section class="content-related" th:if="${relatedPromotions != null and !#lists.isEmpty(relatedPromotions)}">
+            <div class="section-header">
+                <h2 class="section-text">Ưu đãi khác</h2>
+                <a th:href="@{/promotions}" class="view-all-btn">Xem tất cả</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-4" th:each="item : ${relatedPromotions}">
+                    <article class="promotion-card">
+                        <a th:href="@{/promotions/{id}(id=${item.id})}" class="promotion-image promotion-image-small">
+                            <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}" th:src="${item.imageUrl}" th:alt="${item.title}">
+                            <div th:unless="${item.imageUrl != null and !item.imageUrl.isBlank()}" class="content-placeholder">NCC</div>
+                        </a>
+                        <div class="promotion-content">
+                            <h3><a th:href="@{/promotions/{id}(id=${item.id})}" th:text="${item.title}">Ưu đãi</a></h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

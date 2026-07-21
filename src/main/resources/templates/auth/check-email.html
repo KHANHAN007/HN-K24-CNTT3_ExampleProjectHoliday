@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Kiểm tra email - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="auth-result-page">
+        <div class="auth-result ant-result">
+            <div class="ant-result-icon mail-icon">✉</div>
+            <h2>Kiểm tra email của bạn!</h2>
+            <div class="auth-result-content">
+                <p>Chúng tôi đã gửi email xác nhận đến <strong th:text="${email}">email của bạn</strong></p>
+                <p>Vui lòng kiểm tra hộp thư và cả thư mục spam để xác nhận tài khoản của bạn.</p>
+                <p class="auth-result-muted">Link xác nhận sẽ hết hạn sau 24 giờ</p>
+                <p class="auth-result-muted">Nếu không mở được link, bạn có thể xác nhận bằng mã OTP.</p>
+            </div>
+            <div class="auth-result-actions">
+                <a class="ant-btn ant-btn-primary"
+                   th:href="${#strings.isEmpty(returnUrl)} ? @{/login} : @{/login(returnUrl=${returnUrl})}">
+                    Đến trang đăng nhập
+                </a>
+                <a class="ant-btn" th:href="@{/verify-email/otp(email=${email})}">Nhập OTP</a>
+                <a class="ant-btn" th:href="@{/}">Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

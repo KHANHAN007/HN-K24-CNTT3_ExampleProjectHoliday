@@ -1,0 +1,178 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.app-header.scrolled {
+  background: rgba(16, 20, 27, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.app-header.reduced-opacity {
+  background: rgba(16, 20, 27, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  margin: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 24px;
+  height: 64px;
+}
+
+.header-logo img {
+  margin: 0;
+  color: #e50914;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header-container-box1 {
+  display: flex;
+  align-items: center;
+}
+
+.header-menu {
+  flex: 1;
+  border: none;
+  background: transparent;
+  margin: 0 32px;
+}
+
+.header-menu .ant-menu-item {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.header-menu .ant-menu-item:hover {
+  color: #ef4444 !important;
+  background: transparent !important;
+}
+
+.header-menu .ant-menu-item-selected {
+  color: #ef4444 !important;
+  background: transparent !important;
+}
+
+.header-menu .ant-menu-item-selected::after {
+  border-bottom-color: #ef4444 !important;
+}
+
+.header-menu .ant-menu-item a {
+  color: inherit;
+}
+
+.header-menu .ant-menu-item-selected a {
+  color: #ef4444 !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-search .ant-input {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.header-search .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.user-avatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.user-avatar:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-buttons .ant-btn-default {
+  color: var(--color-grey-97, #fef2f2);
+  text-align: center;
+  font-family: Montserrat;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 9999px;
+  border: solid 1px #ffffff;
+}
+
+.auth-buttons .ant-btn-primary {
+  color: var(--color-grey-97, #fef2f2);
+  text-align: center;
+  font-family: Montserrat;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(244deg, #fe6969 0%, #e30713 100%);
+  border-color: #e50914;
+  border-radius: 9999px;
+}
+
+.auth-buttons .ant-btn-primary:hover {
+  background: #f40612;
+  border-color: #f40612;
+}
+
+@media (max-width: 992px) {
+  .header-menu {
+    display: none;
+  }
+
+  .header-search {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-name {
+    display: none;
+  }
+
+  .auth-buttons .ant-btn span {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Giá Vé - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-ticket-prices-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Pricing</span>
+                <h2>Quản lý giá vé</h2>
+                <p class="admin-page-subtitle">Theo dõi giá bán theo từng suất chiếu, phim, rạp và định dạng phòng chiếu.</p>
+            </div>
+            <div class="admin-page-actions">
+                <a class="btn btn-primary" th:href="@{/admin/showtimes}">Quản lý suất chiếu</a>
+            </div>
+        </div>
+
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/ticket-prices}" method="get">
+                <div class="admin-filter-field-wide">
+                    <label class="form-label">Tìm kiếm</label>
+                    <input class="form-control" type="text" name="q" th:value="${q}" placeholder="Phim, rạp, phòng, định dạng">
+                </div>
+                <div class="admin-filter-field">
+                    <label class="form-label">Phim</label>
+                    <select class="form-select" name="movieId">
+                        <option value="">Tất cả</option>
+                        <option th:each="movie : ${movies}" th:value="${movie.id}" th:text="${movie.title}" th:selected="${movieFilter == movie.id}">Movie</option>
+                    </select>
+                </div>
+                <div class="admin-filter-field">
+                    <label class="form-label">Rạp</label>
+                    <select class="form-select" name="theaterId">
+                        <option value="">Tất cả</option>
+                        <option th:each="theater : ${theaters}" th:value="${theater.id}" th:text="${theater.name}" th:selected="${theaterFilter == theater.id}">Theater</option>
+                    </select>
+                </div>
+                <div class="admin-filter-actions">
+                    <button class="btn btn-primary" type="submit">Lọc</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/admin/ticket-prices}">Xóa lọc</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body overflow-auto">
+                <table class="table table-hover admin-table">
+                    <thead>
+                    <tr>
+                        <th>Phim</th>
+                        <th>Rạp</th>
+                        <th>Phòng</th>
+                        <th>Ngày chiếu</th>
+                        <th>Giờ chiếu</th>
+                        <th>Định dạng</th>
+                        <th>Giá cơ bản</th>
+                        <th>Ghế thường</th>
+                        <th>Ghế VIP</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="showtime : ${showtimes}">
+                        <td th:text="${showtime.movie.title}">Movie</td>
+                        <td th:text="${showtime.theater.name}">Theater</td>
+                        <td th:text="${showtime.screen.name}">Room</td>
+                        <td th:text="${#temporals.format(showtime.date, 'dd/MM/yyyy')}">09/05/2026</td>
+                        <td th:text="${#temporals.format(showtime.time, 'HH:mm')}">19:00</td>
+                        <td><span class="ant-tag tag-blue" th:text="${showtime.format}">2D</span></td>
+                        <td class="fw-bold" th:text="${showtime.price != null ? #numbers.formatDecimal(showtime.price, 0, 'COMMA', 0, 'POINT') + ' đ' : '-'}">80,000 đ</td>
+                        <td th:text="${showtime.price != null ? #numbers.formatDecimal(showtime.price, 0, 'COMMA', 0, 'POINT') + ' đ' : '-'}">80,000 đ</td>
+                        <td th:text="${showtime.price != null ? #numbers.formatDecimal(showtime.price.multiply(T(java.math.BigDecimal).valueOf(1.5)), 0, 'COMMA', 0, 'POINT') + ' đ' : '-'}">120,000 đ</td>
+                        <td>
+                            <span class="ant-tag"
+                                  th:classappend="${showtime.status.name() == 'UPCOMING'} ? ' tag-showtime-upcoming' : (${showtime.status.name() == 'NOW_SHOWING'} ? ' tag-showtime-now' : (${showtime.status.name() == 'CANCELLED'} ? ' tag-showtime-cancelled' : ' tag-showtime-ended'))"
+                                  th:text="${showtime.status.name() == 'UPCOMING' ? 'Sắp chiếu' : (showtime.status.name() == 'NOW_SHOWING' ? 'Đang chiếu' : (showtime.status.name() == 'SOLD_OUT' ? 'Hết vé' : (showtime.status.name() == 'CANCELLED' ? 'Đã hủy' : 'Đã kết thúc')))}">Sắp chiếu</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${showtimes == null or #lists.isEmpty(showtimes)}">
+                        <td colspan="10" class="admin-empty-state">Chưa có dữ liệu giá vé</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/ticket-prices')}"></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

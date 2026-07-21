@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${pageTitle}">Cinema Admin</title>
+    <link rel="stylesheet" th:href="@{/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/App.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminLayout.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminDashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminMovies.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminShowtimes.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminReports.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminBanners.css}">
+    <link rel="stylesheet" th:href="@{/css/cinema-thymeleaf.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+<div class="admin-mobile-backdrop" data-admin-sidebar-close></div>
+<div class="admin-layout admin-main-shell">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-header-left">
+                <button class="admin-sidebar-toggle" type="button" data-admin-sidebar-toggle aria-label="Mở menu">☰</button>
+                <div>
+                    <div class="admin-breadcrumb">Cinema Booking / Admin</div>
+                    <h3 class="admin-page-title" th:text="${adminTitle ?: 'Admin Panel'}">Admin Panel</h3>
+                </div>
+            </div>
+            <div class="admin-header-right">
+                <div class="admin-profile-chip">
+                    <span class="admin-avatar" th:text="${currentUser != null && currentUser.fullName != null && !currentUser.fullName.isBlank() ? #strings.substring(currentUser.fullName, 0, 1) : 'A'}">A</span>
+                    <span class="admin-username" th:text="${currentUser != null ? currentUser.fullName : 'Admin'}">Admin</span>
+                </div>
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">Đăng xuất</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main class="admin-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="admin-content-wrapper" th:replace="${content}"></div>
+    </main>
+    <div th:replace="~{fragments/modal :: flashModal}"></div>
+</div>
+<script th:src="@{/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:inline="javascript">
+window.ADMIN_OPEN_MODAL = /*[[${openModal}]]*/ null;
+window.ADMIN_EDITING_ID = /*[[${editingId}]]*/ null;
+</script>
+<script th:if="${openOffcanvas != null}" th:inline="javascript">
+    (function () {
+        const offcanvasId = /*[[${openOffcanvas}]]*/ "";
+        const openOffcanvas = function () {
+            const offcanvasElement = document.getElementById(offcanvasId);
+            if (offcanvasElement && window.bootstrap) {
+                bootstrap.Offcanvas.getOrCreateInstance(offcanvasElement).show();
+            }
+        };
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", openOffcanvas);
+        } else {
+            openOffcanvas();
+        }
+    })();
+</script>
+<script th:if="${openCollapse != null}" th:inline="javascript">
+    (function () {
+        const collapseId = /*[[${openCollapse}]]*/ "";
+        const openCollapse = function () {
+            const collapseElement = document.getElementById(collapseId);
+            if (collapseElement && window.bootstrap) {
+                bootstrap.Collapse.getOrCreateInstance(collapseElement, {toggle: false}).show();
+            }
+        };
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", openCollapse);
+        } else {
+            openCollapse();
+        }
+    })();
+</script>
+<script th:src="@{/js/admin-forms.js}"></script>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

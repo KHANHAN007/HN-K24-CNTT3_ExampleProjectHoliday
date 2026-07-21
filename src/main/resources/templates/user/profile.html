@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Tài khoản - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="profile-page">
+        <div class="profile-container">
+            <div class="profile-header-card ant-card">
+                <div class="ant-card-body profile-header">
+                    <img th:if="${user.avatarUrl != null && !#strings.isEmpty(user.avatarUrl)}" th:src="${user.avatarUrl}" th:alt="${user.fullName}" class="profile-avatar">
+                    <div th:unless="${user.avatarUrl != null && !#strings.isEmpty(user.avatarUrl)}" class="profile-avatar profile-avatar-fallback" th:text="${user.fullName != null && !#strings.isEmpty(user.fullName) ? #strings.substring(user.fullName, 0, 1) : 'U'}">U</div>
+
+                    <div class="profile-info">
+                        <h2 th:text="${user.fullName}">User</h2>
+                        <div class="profile-meta">
+                            <span th:text="${user.email}">email</span>
+                            <span th:text="${user.phone != null && !#strings.isEmpty(user.phone) ? user.phone : 'Chưa cập nhật số điện thoại'}">phone</span>
+                            <div class="profile-tags">
+                                <span class="ant-tag tag-gold" th:text="${#strings.toUpperCase(user.membershipLevel)}">GOLD</span>
+                                <span class="ant-tag tag-gold" th:text="|${user.points} điểm|">0 điểm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <a class="ant-btn" th:href="@{/profile}">✎ Chỉnh sửa</a>
+                        <form th:action="@{/logout}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="ant-btn profile-logout-btn" type="submit">↪ Đăng xuất</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-tabs profile-tabs">
+                        <div class="ant-tabs-nav">
+                            <a class="ant-tabs-tab ant-tabs-tab-active" href="#profile-info">
+                                <span class="ant-tabs-tab-btn">Thông tin cá nhân</span>
+                            </a>
+                            <a class="ant-tabs-tab" href="#booking-history">
+                                <span class="ant-tabs-tab-btn">Lịch sử đặt vé</span>
+                            </a>
+                            <span class="ant-tabs-ink-bar"></span>
+                        </div>
+                    </div>
+
+                    <section id="profile-info" class="profile-section">
+                        <div class="ant-descriptions">
+                            <div class="description-row description-row-full">
+                                <span class="ant-descriptions-item-label">Họ và tên</span>
+                                <span class="ant-descriptions-item-content" th:text="${user.fullName}">User</span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Email</span>
+                                <span class="ant-descriptions-item-content" th:text="${user.email}">Email</span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Số điện thoại</span>
+                                <span class="ant-descriptions-item-content" th:text="${user.phone != null && !#strings.isEmpty(user.phone) ? user.phone : 'Chưa cập nhật'}">Phone</span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Ngày sinh</span>
+                                <span class="ant-descriptions-item-content" th:text="${user.dateOfBirth != null ? user.dateOfBirth : 'Chưa cập nhật'}">Date</span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Giới tính</span>
+                                <span class="ant-descriptions-item-content" th:text="${user.gender == 'male' ? 'Nam' : (user.gender == 'female' ? 'Nữ' : 'Khác')}">Nam</span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Hạng thành viên</span>
+                                <span class="ant-descriptions-item-content">
+                                    <span class="ant-tag tag-gold" th:text="${#strings.toUpperCase(user.membershipLevel)}">GOLD</span>
+                                </span>
+                            </div>
+                            <div class="description-row">
+                                <span class="ant-descriptions-item-label">Điểm tích lũy</span>
+                                <span class="ant-descriptions-item-content" th:text="|${user.points} điểm|">0 điểm</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="booking-history" class="profile-section">
+                        <div class="ant-table">
+                            <table>
+                                <thead class="ant-table-thead">
+                                <tr>
+                                    <th>Mã đặt vé</th>
+                                    <th>Phim</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Ghế</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody class="ant-table-tbody">
+                                <tr th:each="booking : ${bookings}">
+                                    <td><strong th:text="${booking.bookingCode}">BK</strong></td>
+                                    <td th:text="${booking.showtime.movie.title}">Movie</td>
+                                    <td th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">Date</td>
+                                    <td th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</td>
+                                    <td class="profile-price" th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                                    <td>
+                                        <span th:switch="${booking.bookingStatus.name()}">
+                                            <span class="ant-tag tag-gold" th:case="'PENDING'">Chờ thanh toán</span>
+                                            <span class="ant-tag tag-green" th:case="'PAID'">Đã thanh toán</span>
+                                            <span class="ant-tag tag-red" th:case="'CANCELLED'">Đã hủy</span>
+                                            <span class="ant-tag" th:case="'FAILED'">Thất bại</span>
+                                            <span class="ant-tag" th:case="*" th:text="${booking.bookingStatus.name()}">Trạng thái</span>
+                                        </span>
+                                    </td>
+                                    <td><a class="ant-btn" th:href="@{/user/bookings/{id}(id=${booking.id})}">Chi tiết</a></td>
+                                </tr>
+                                <tr th:if="${bookings.isEmpty()}">
+                                    <td colspan="7" class="profile-empty">Chưa có vé</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

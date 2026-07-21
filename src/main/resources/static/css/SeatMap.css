@@ -1,0 +1,185 @@
+.seat-map-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Screen */
+.screen {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(to bottom, #444, #222);
+  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.screen-label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* Seat Grid */
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.row-label {
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: #888;
+  font-size: 14px;
+}
+
+.seats-container {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* Seat Button */
+.seat {
+  width: 36px;
+  height: 36px;
+  border: 2px solid;
+  border-radius: 8px 8px 2px 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  position: relative;
+  background: linear-gradient(to bottom, var(--seat-color-top), var(--seat-color-bottom));
+}
+
+.seat:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Available Seat (Standard) */
+.seat-available {
+  --seat-color-top: #4a4a4a;
+  --seat-color-bottom: #2a2a2a;
+  border-color: #666;
+  color: #fff;
+}
+
+.seat-available:hover:not(:disabled) {
+  --seat-color-top: #5a5a5a;
+  --seat-color-bottom: #3a3a3a;
+  border-color: #888;
+}
+
+/* VIP Seat */
+.seat-vip {
+  --seat-color-top: #ffd700;
+  --seat-color-bottom: #ffb700;
+  border-color: #ffaa00;
+  color: #8b4513;
+}
+
+.seat-vip:hover:not(:disabled) {
+  --seat-color-top: #ffe44d;
+  --seat-color-bottom: #ffc700;
+}
+
+/* Couple Seat */
+.seat-couple {
+  --seat-color-top: #ff69b4;
+  --seat-color-bottom: #ff1493;
+  border-color: #ff007f;
+  color: #fff;
+  width: 76px; /* Double width + gap */
+}
+
+.seat-couple:hover:not(:disabled) {
+  --seat-color-top: #ff88cc;
+  --seat-color-bottom: #ff33aa;
+}
+
+/* Selected Seat */
+.seat-selected {
+  --seat-color-top: #1890ff;
+  --seat-color-bottom: #096dd9;
+  border-color: #0050b3;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(24, 144, 255, 0.6);
+}
+
+/* Booked Seat */
+.seat-booked {
+  --seat-color-top: #ff4d4f;
+  --seat-color-bottom: #cf1322;
+  border-color: #a8071a;
+  color: #fff;
+}
+
+.seat-number {
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+  
+  .seat-couple {
+    width: 60px;
+  }
+  
+  .seats-container {
+    gap: 4px;
+  }
+  
+  .seat-row {
+    gap: 4px;
+  }
+  
+  .row-label {
+    width: 24px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .seat {
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
+  }
+  
+  .seat-couple {
+    width: 52px;
+  }
+  
+  .seats-container {
+    gap: 3px;
+  }
+}

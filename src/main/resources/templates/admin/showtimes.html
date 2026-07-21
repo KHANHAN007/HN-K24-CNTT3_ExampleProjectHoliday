@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Suất Chiếu - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-showtimes-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Scheduling</span>
+                <h2>Quản lý lịch chiếu</h2>
+                <p class="admin-page-subtitle">Điều phối phim, rạp, phòng chiếu, thời gian và trạng thái bán vé.</p>
+            </div>
+            <div class="admin-page-actions">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#showtimeModal">+ Thêm lịch chiếu</button>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/showtimes}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Phim, rạp, phòng, định dạng"></div>
+                <div class="admin-filter-field"><label class="form-label">Phim</label><select class="form-select" name="movieId"><option value="">Tất cả</option><option th:each="movie : ${movies}" th:value="${movie.id}" th:selected="${movieFilter != null and movieFilter == movie.id}" th:text="${movie.title}">Movie</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Rạp</label><select class="form-select" name="theaterId"><option value="">Tất cả</option><option th:each="theater : ${theaters}" th:value="${theater.id}" th:selected="${theaterFilter != null and theaterFilter == theater.id}" th:text="${theater.name}">Theater</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Trạng thái</label><select class="form-select" name="status"><option value="">Tất cả</option><option value="UPCOMING" th:selected="${statusFilter == 'UPCOMING'}">Sắp chiếu</option><option value="NOW_SHOWING" th:selected="${statusFilter == 'NOW_SHOWING'}">Đang chiếu</option><option value="SOLD_OUT" th:selected="${statusFilter == 'SOLD_OUT'}">Hết vé</option><option value="CANCELLED" th:selected="${statusFilter == 'CANCELLED'}">Đã hủy</option><option value="ENDED" th:selected="${statusFilter == 'ENDED'}">Đã kết thúc</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Ngày chiếu</label><input class="form-control" type="date" name="date" th:value="${dateFilter}"></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Lọc</button><a class="btn btn-outline-secondary" th:href="@{/admin/showtimes}">Xóa lọc</a></div>
+            </form>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body overflow-auto">
+            <table class="table table-hover admin-table">
+                <thead><tr><th>Phim</th><th>Rạp</th><th>Ngày chiếu</th><th>Giờ chiếu</th><th>Định dạng</th><th>Ghế</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+                <tbody>
+                <tr th:each="showtime : ${showtimes}">
+                    <td th:text="${showtime.movie != null ? showtime.movie.title : '-'}">Movie</td>
+                    <td th:text="${showtime.theater != null ? showtime.theater.name : '-'}">Theater</td>
+                    <td th:text="${showtime.date != null ? #temporals.format(showtime.date, 'dd/MM/yyyy') : '-'}">Date</td>
+                    <td th:text="${showtime.time != null ? #temporals.format(showtime.time, 'HH:mm') : '-'}">Time</td>
+                    <td><span class="ant-tag tag-blue" th:text="${showtime.format}">2D</span></td>
+                    <td th:text="|${showtime.availableSeats ?: 0} / ${showtime.totalSeats ?: 0}|">100/100</td>
+                    <td><span class="ant-tag"
+                              th:classappend="${showtime.status != null ? (showtime.status.name() == 'UPCOMING' ? ' tag-showtime-upcoming' : (showtime.status.name() == 'NOW_SHOWING' ? ' tag-showtime-now' : (showtime.status.name() == 'SOLD_OUT' ? ' tag-showtime-sold-out' : (showtime.status.name() == 'CANCELLED' ? ' tag-showtime-cancelled' : ' tag-showtime-ended')))) : ' tag-showtime-upcoming'}"
+                              th:text="${showtime.status != null ? (showtime.status.name() == 'UPCOMING' ? 'Sắp chiếu' : (showtime.status.name() == 'SOLD_OUT' ? 'Hết vé' : (showtime.status.name() == 'CANCELLED' ? 'Đã hủy' : (showtime.status.name() == 'ENDED' ? 'Đã kết thúc' : 'Đang chiếu')))) : 'Đang chiếu'}">active</span></td>
+                    <td class="admin-table-actions">
+                        <a class="btn btn-primary btn-sm" th:href="@{/admin/showtimes(editId=${showtime.id})}">Sửa</a>
+                        <form th:action="@{/admin/showtimes/{id}/delete(id=${showtime.id})}" method="post" data-confirm="Bạn có chắc muốn xóa lịch chiếu này?">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${showtimes == null or #lists.isEmpty(showtimes)}">
+                    <td colspan="8" class="admin-empty-state">Chưa có lịch chiếu</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/showtimes')}"></div>
+        </div>
+
+        <div class="modal" id="showtimeModal" tabindex="-1" th:classappend="${openShowtimeModal} ? ' show'">
+            <div class="modal-dialog"><div class="modal-content">
+                <form th:action="@{/admin/showtimes/save}" th:object="${showtimeForm}" method="post" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="modal-header"><h5 th:text="${showtimeForm.id == null ? 'Thêm lịch chiếu' : 'Sửa lịch chiếu'}">Lịch chiếu</h5><a class="btn-close" th:href="@{/admin/showtimes}"></a></div>
+                    <div class="modal-body">
+                        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"><div th:each="error : ${#fields.globalErrors()}" th:text="${error}">Lỗi</div></div>
+                        <div class="row g-3">
+                            <div class="col-12"><label class="form-label">Phim</label><select class="form-select" th:field="*{movieId}" th:errorclass="is-invalid"><option value="">Chọn phim</option><option th:each="movie : ${movies}" th:value="${movie.id}" th:text="${movie.title}" th:disabled="${movie.status == 'ended' and (showtimeForm.movieId == null or showtimeForm.movieId != movie.id)}">Movie</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('movieId')}" th:errors="*{movieId}"></div></div>
+                            <div class="col-12"><label class="form-label">Rạp</label><select class="form-select" th:field="*{theaterId}" th:errorclass="is-invalid" data-showtime-theater-select><option value="">Chọn rạp</option><option th:each="theater : ${theaters}" th:value="${theater.id}" th:text="${theater.name + ' - ' + theater.city}" th:disabled="${theater.status != 'active' and (showtimeForm.theaterId == null or showtimeForm.theaterId != theater.id)}">Theater</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('theaterId')}" th:errors="*{theaterId}"></div></div>
+                            <div class="col-12"><label class="form-label">Phòng chiếu</label><select class="form-select" th:field="*{screenId}" th:errorclass="is-invalid" data-showtime-screen-select><option value="">Chọn phòng</option><option th:each="screen : ${screens}" th:value="${screen.id}" th:data-total-seats="${screen.totalSeats}" th:data-theater-id="${screen.theater != null ? screen.theater.id : ''}" th:data-status="${screen.status}" th:text="|${screen.name} - ${screen.type}|" th:disabled="${screen.status != 'active' and (showtimeForm.screenId == null or showtimeForm.screenId != screen.id)}">Screen</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('screenId')}" th:errors="*{screenId}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Ngày chiếu</label><input type="date" id="date" name="date" class="form-control" th:attr="min=${today}" th:classappend="${#fields.hasErrors('date') or #fields.hasErrors('startDateTimeFuture')} ? ' is-invalid' : ''" th:value="${showtimeForm.date != null ? #temporals.format(showtimeForm.date, 'yyyy-MM-dd') : ''}"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('startDateTimeFuture')}" th:errors="*{startDateTimeFuture}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Giờ chiếu</label><input type="time" id="time" name="time" class="form-control" th:classappend="${#fields.hasErrors('time') or #fields.hasErrors('startDateTimeFuture')} ? ' is-invalid' : ''" th:value="${showtimeForm.time != null ? #temporals.format(showtimeForm.time, 'HH:mm') : ''}"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('time')}" th:errors="*{time}"></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('startDateTimeFuture')}" th:errors="*{startDateTimeFuture}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Thời gian dọn phòng (phút)</label><input type="number" class="form-control" th:field="*{cleaningTimeMinutes}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('cleaningTimeMinutes')}" th:errors="*{cleaningTimeMinutes}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Định dạng</label><select class="form-select" th:field="*{format}" th:errorclass="is-invalid"><option value="2D">2D</option><option value="3D">3D</option><option value="IMAX">IMAX</option><option value="4DX">4DX</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('format')}" th:errors="*{format}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Ngôn ngữ</label><select class="form-select" th:field="*{language}" th:errorclass="is-invalid"><option value="Phụ đề Việt">Phụ đề Việt</option><option value="Lồng tiếng">Lồng tiếng</option><option value="Phụ đề Anh">Phụ đề Anh</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('language')}" th:errors="*{language}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Giá</label><input type="number" class="form-control" th:field="*{price}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Tổng ghế</label><input type="number" class="form-control" th:field="*{totalSeats}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('totalSeats')}" th:errors="*{totalSeats}"></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('seatCapacityValid')}" th:errors="*{seatCapacityValid}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Ghế trống</label><input type="number" class="form-control" th:field="*{availableSeats}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('availableSeats')}" th:errors="*{availableSeats}"></div></div>
+                            <div class="col-12"><label class="form-label">Trạng thái</label><select class="form-select" th:field="*{status}" th:errorclass="is-invalid"><option value="UPCOMING">Sắp chiếu</option><option value="NOW_SHOWING">Đang chiếu</option><option value="SOLD_OUT">Hết vé</option><option value="CANCELLED">Đã hủy</option><option value="ENDED">Đã kết thúc</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><a class="btn btn-outline-light" th:href="@{/admin/showtimes}">Hủy</a><button class="btn btn-primary" type="submit">Lưu</button></div>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

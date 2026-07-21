@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Register - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="register-container">
+        <div class="splash-screen">
+            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/upscalemedia-transformed.png" alt="Logo" class="splash-logo">
+        </div>
+        <div class="register-form-section auth-form-section-hidden">
+            <img src="https://assets.nflxext.com/ffe/siteui/vlv3/29b665f6-0a62-4745-b9c2-f617fb7eadc6/web/VN-vi-20251208-TRIFECTA-perspective_67536d38-6500-4285-ba98-5a16ea321fd5_large.jpg" alt="">
+            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/line.png" alt="">
+            <div class="introduction">
+                <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/upscalemedia-transformed.png" alt="">
+                <h2>Welcome to NCC Cinema</h2>
+                <p>Experience the magic of movies with us. Join now to explore a world of entertainment, exclusive offers, and unforgettable cinematic moments!</p>
+            </div>
+            <div class="register-form-wrapper">
+                <div class="register-header">
+                    <h3>START FOR FREE</h3>
+                    <h1>Create new account<span>.</span></h1>
+                    <span class="auth-muted">Already A Member? </span>
+                    <a th:href="@{/login(returnUrl=${returnUrl})}" class="auth-switch-link">Log In</a>
+                </div>
+                <form class="ant-form" th:action="@{/register}" th:object="${registerRequest}" method="post" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="returnUrl" th:value="${returnUrl}">
+                    <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+                        <div th:each="error : ${#fields.globalErrors()}" th:text="${error}">Lỗi</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="ant-form-item auth-field-flex">
+                            <label>First name</label>
+                            <input class="ant-input form-control" th:field="*{firstName}" th:errorclass="is-invalid" placeholder="Michal">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                        </div>
+                        <div class="ant-form-item auth-field-flex">
+                            <label>Last name</label>
+                            <input class="ant-input form-control" th:field="*{lastName}" th:errorclass="is-invalid" placeholder="Masiak">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                        </div>
+                    </div>
+                    <div class="ant-form-item">
+                        <label>Email</label>
+                        <input class="ant-input form-control" type="text" th:field="*{email}" th:errorclass="is-invalid" placeholder="email@example.com">
+                        <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="ant-form-item auth-field-flex">
+                            <label>Số điện thoại</label>
+                            <input class="ant-input form-control" th:field="*{phone}" th:errorclass="is-invalid" placeholder="0987654321">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                        </div>
+                        <div class="ant-form-item auth-field-flex">
+                            <label>Ngày sinh</label>
+                            <input class="ant-input form-control" type="date" th:field="*{dateOfBirth}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="ant-form-item auth-field-flex">
+                            <label>Mật khẩu</label>
+                            <input class="ant-input form-control" type="password" th:field="*{password}" th:errorclass="is-invalid" placeholder="Mật khẩu">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                        </div>
+                        <div class="ant-form-item auth-field-flex">
+                            <label>Xác nhận mật khẩu</label>
+                            <input class="ant-input form-control" type="password" th:field="*{confirmPassword}" th:errorclass="is-invalid" placeholder="Xác nhận mật khẩu">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+                        </div>
+                    </div>
+                    <div class="ant-form-item">
+                        <label>Giới tính</label>
+                        <div class="auth-radio-group">
+                            <label class="ant-radio-wrapper"><input type="radio" th:field="*{gender}" value="male"> Nam</label>
+                            <label class="ant-radio-wrapper"><input type="radio" th:field="*{gender}" value="female"> Nữ</label>
+                            <label class="ant-radio-wrapper"><input type="radio" th:field="*{gender}" value="other"> Khác</label>
+                        </div>
+                        <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" type="button">Change method</button>
+                        <button class="btn-primary" type="submit">Create account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|${movie.title} - NCC Cinema|">Chi tiết phim</title>
+</head>
+<body>
+<main>
+    <div class="movie-detail-page">
+        <div class="movie-header" th:style="|background-image:url(${movieHeroImage})|">
+            <div class="movie-header-overlay">
+                <div class="movie-header-content">
+                    <div class="movie-header-inner">
+                        <div class="movie-rating" th:text="${movie.rating != null ? movie.rating : 'N/A'}">N/A</div>
+                        <img th:src="@{${movie.posterUrl}}" th:alt="${movie.title}" class="movie-poster">
+                    </div>
+
+                    <div class="movie-details">
+                        <div class="detail-first">
+                            <img th:if="${movie.logoUrl != null and !movie.logoUrl.isBlank()}" class="detail-movie-logo" th:src="${movie.logoUrl}" th:alt="${movie.title}">
+                            <div th:unless="${movie.logoUrl != null and !movie.logoUrl.isBlank()}" class="detail-movie-title" th:text="${movie.title}">Tên phim</div>
+                        </div>
+                        <div class="movie-english-title" th:text="${movie.englishTitle != null && !#strings.isEmpty(movie.englishTitle) ? movie.englishTitle : 'Đang cập nhật'}">English title</div>
+
+                        <div class="movie-detail-chip-row">
+                            <span class="movie-detail-chip movie-format" th:text="${movieDefaultFormat}">2D</span>
+                            <span class="movie-detail-chip movie-age-rating" th:text="${movie.rating != null ? movie.rating : 'N/A'}">T13</span>
+                            <span class="movie-detail-chip" th:text="${movie.duration != null ? movie.duration + ' phút' : 'Đang cập nhật'}">120 phút</span>
+                            <span class="movie-detail-chip" th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'dd/MM/yyyy') : 'Đang cập nhật'}">01/01/2026</span>
+                        </div>
+
+                        <div class="movie-detail-info-grid">
+                            <div>
+                                <span>Thể loại</span>
+                                <strong th:text="${movie.genreText != null && !#strings.isEmpty(movie.genreText) ? movie.genreText : 'Đang cập nhật'}">Thể loại</strong>
+                            </div>
+                            <div>
+                                <span>Đạo diễn</span>
+                                <strong th:text="${movie.director != null && !#strings.isEmpty(movie.director) ? movie.director : 'Đang cập nhật'}">Đạo diễn</strong>
+                            </div>
+                            <div class="movie-detail-info-wide">
+                                <span>Diễn viên</span>
+                                <strong th:text="${movie.castText != null && !#strings.isEmpty(movie.castText) ? movie.castText : 'Đang cập nhật'}">Cast</strong>
+                            </div>
+                        </div>
+
+                        <p class="movie-description" th:text="${movie.description}">Description</p>
+                        <div class="age-rating-description">
+                            <span th:switch="${movie.rating}">
+                                <span th:case="'P'">Kiểm duyệt: P - PHIM ĐƯỢC PHỔ BIẾN ĐẾN NGƯỜI XEM Ở MỌI ĐỘ TUỔI</span>
+                                <span th:case="'K'">Kiểm duyệt: K - PHIM ĐƯỢC PHỔ BIẾN ĐẾN NGƯỜI XEM DƯỚI 13 TUỔI VỚI ĐIỀU KIỆN XEM CÙNG CHA MẸ HOẶC NGƯỜI GIÁM HỘ</span>
+                                <span th:case="'T13'">Kiểm duyệt: T13 - PHIM ĐƯỢC PHỔ BIẾN ĐẾN NGƯỜI XEM TỪ ĐỦ 13 TUỔI TRỞ LÊN (13+)</span>
+                                <span th:case="'T16'">Kiểm duyệt: T16 - PHIM ĐƯỢC PHỔ BIẾN ĐẾN NGƯỜI XEM TỪ ĐỦ 16 TUỔI TRỞ LÊN (16+)</span>
+                                <span th:case="'T18'">Kiểm duyệt: T18 - PHIM ĐƯỢC PHỔ BIẾN ĐẾN NGƯỜI XEM TỪ ĐỦ 18 TUỔI TRỞ LÊN (18+)</span>
+                                <span th:case="'C'">Kiểm duyệt: C - PHIM KHÔNG PHỔ BIẾN (PHIM CẤM)</span>
+                                <span th:case="*" th:text="|Kiểm duyệt: ${movie.rating != null ? movie.rating : 'Đang cập nhật'}|">Kiểm duyệt</span>
+                            </span>
+                        </div>
+                        <div class="movie-detail-actions">
+                            <a href="#showtimes" class="detail-link">Lịch chiếu</a>
+                            <form th:action="@{/favorites/movies/{id}/toggle(id=${movie.id})}" method="post" class="favorite-inline-form" data-favorite-form>
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit"
+                                        class="ant-btn favorite-detail-button"
+                                        th:classappend="${isFavorite} ? ' favorite-active'"
+                                        th:text="${isFavorite} ? '♥ Đã yêu thích' : '♡ Thêm yêu thích'">♡ Thêm yêu thích</button>
+                            </form>
+                            <button class="ant-btn ant-btn-primary trailer-button"
+                                    th:if="${movie.trailerUrl != null && !#strings.isEmpty(movie.trailerUrl)}"
+                                    type="button"
+                                    data-trailer-button
+                                    th:data-trailer-url="${movie.trailerUrl}">▶ Xem trailer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="showtimes" class="showtimes-section">
+            <div class="showtime">
+                <div class="showtimes-section-title">
+                    <span>Lịch chiếu</span>
+                    <h2>Chọn ngày và suất chiếu</h2>
+                </div>
+                <div class="date-selector-container" th:if="${!availableDates.isEmpty()}">
+                    <a th:each="date : ${availableDates}"
+                       class="date-card"
+                       th:classappend="${date.equals(selectedDate)} ? ' selected'"
+                       th:href="@{/movies/{id}(id=${movie.id}, date=${date})}">
+                        <div class="date-month" th:text="|Th. ${#temporals.format(date, 'M')}|">Th. 1</div>
+                        <div class="date-day" th:text="${#temporals.format(date, 'dd')}">01</div>
+                        <div class="date-weekday" th:text="${#temporals.format(date, 'EEE')}">T2</div>
+                    </a>
+                </div>
+
+                <div th:if="${showtimes.isEmpty()}" class="legacy-empty-state">Không có suất chiếu trong ngày này</div>
+
+                <div th:unless="${showtimes.isEmpty()}" class="time-slots-grid">
+                    <span class="showtime-warning-text">
+                        <strong>Lưu ý: </strong>
+                        Khán giả dưới 13 tuổi chỉ chọn suất chiếu kết thúc trước 22h và khán giả dưới 16 tuổi chỉ chọn suất chiếu kết thúc trước 23h.
+                    </span>
+
+                    <div class="cinema-showtime-card" th:each="entry : ${showtimesByTheater}">
+                        <div class="cinema-info">
+                            <h4 th:text="${entry.key}">Tên rạp</h4>
+                            <p th:text="${entry.value[0].theater.address}">Địa chỉ</p>
+                        </div>
+                        <div class="button-group">
+                            <div th:each="showtime : ${entry.value}">
+                                <a th:if="${showtime.availableSeats != null and showtime.availableSeats > 0}"
+                                   sec:authorize="isAuthenticated()"
+                                   class="time-slot"
+                                   th:href="@{/booking/{id}(id=${showtime.id})}">
+                                    <div class="time-slot-time" th:text="${#temporals.format(showtime.time, 'HH:mm')}">10:00</div>
+                                    <div class="time-slot-screen" th:text="${showtime.screen.name}">Phòng 1</div>
+                                    <div class="time-slot-format" th:text="|${showtime.format} - ${showtime.language}|">2D</div>
+                                    <div class="showtime-available" th:text="|${showtime.availableSeats} ghế trống|">100 ghế trống</div>
+                                </a>
+                                <button th:if="${showtime.availableSeats != null and showtime.availableSeats > 0}"
+                                        sec:authorize="!isAuthenticated()"
+                                        class="time-slot"
+                                        type="button"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#loginRequiredModal">
+                                    <div class="time-slot-time" th:text="${#temporals.format(showtime.time, 'HH:mm')}">10:00</div>
+                                    <div class="time-slot-screen" th:text="${showtime.screen.name}">Phòng 1</div>
+                                    <div class="time-slot-format" th:text="|${showtime.format} - ${showtime.language}|">2D</div>
+                                    <div class="showtime-available" th:text="|${showtime.availableSeats} ghế trống|">100 ghế trống</div>
+                                </button>
+                                <span th:unless="${showtime.availableSeats != null and showtime.availableSeats > 0}" class="time-slot disabled">
+                                    <div class="time-slot-time" th:text="${#temporals.format(showtime.time, 'HH:mm')}">10:00</div>
+                                    <div class="time-slot-screen" th:text="${showtime.screen.name}">Phòng 1</div>
+                                    <div class="time-slot-format" th:text="|${showtime.format} - ${showtime.language}|">2D</div>
+                                    <div class="showtime-available">Hết ghế</div>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

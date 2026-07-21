@@ -1,0 +1,437 @@
+.register-container {
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  background: #10141B;
+  position: relative;
+}
+
+/* Splash Screen */
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #10141B;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-in 1.5s forwards;
+}
+
+.splash-logo {
+  width: 400px;
+  height: auto;
+  animation: logoFade 2s ease-in-out;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes logoFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.feature-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+}
+
+.feature-item i {
+  font-size: 24px;
+  color: #ffd875;
+}
+
+.feature-item span {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.register-form-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+/* Right Side - Form - Image Wrapper */
+.register-form-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+.register-form-section::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    /* Gradient từ trái sang phải - chuyển đổi mượt */
+    linear-gradient(50deg,
+      rgba(16, 20, 27, 1) 20%,
+      rgba(16, 20, 27, 0.95) 50%,
+      rgba(16, 20, 27, 0.8) 70%,
+      rgba(16, 20, 27, 0.6) 85%,
+      rgba(16, 20, 27, 0.0) 100%,
+      transparent 90%),
+    /* Gradient từ dưới lên - chuyển đổi mượt */
+    linear-gradient(0deg,
+      #10141B 10%,
+      rgba(16, 20, 27, 0.85) 30%,
+      rgba(16, 20, 27, 0.6) 50%,
+      rgba(16, 20, 27, 0.35) 70%,
+      rgba(16, 20, 27, 0.0) 100%,
+      transparent 65%);
+}
+
+.register-form-section img:nth-child(1) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* Line decoration image */
+.register-form-section img:nth-child(2) {
+  width: auto;
+  height: auto;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  opacity: 0.08;
+}
+
+.register-form-section .introduction {
+  position: absolute;
+  right: 15%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  max-width: 400px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+
+.register-form-section .introduction img {
+  position: relative;
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.register-form-section .introduction h2 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #ffd875 0%, #ff6b9d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.register-form-section .introduction p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.register-form-wrapper {
+  width: 100%;
+  max-width: 620px;
+  padding: 0;
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  background: transparent;
+}
+
+.register-header {
+  margin-bottom: 40px;
+}
+
+.register-header h3 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.register-header h1 {
+  font-size: 48px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  margin: 10px 0 15px 0 !important;
+}
+
+/* Form Row */
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 0;
+}
+
+/* Form Styles */
+.register-form-section .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.register-form-section .ant-form-item-label>label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.register-form-section .ant-input,
+.register-form-section .ant-input-password,
+.register-form-section .ant-picker {
+  background: rgba(60, 66, 82, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.register-form-section .ant-input::placeholder,
+.register-form-section .ant-input-password input::placeholder,
+.register-form-section .ant-picker input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.register-form-section .ant-input:hover,
+.register-form-section .ant-input-password:hover,
+.register-form-section .ant-picker:hover,
+.register-form-section .ant-input:focus,
+.register-form-section .ant-input-password:focus,
+.register-form-section .ant-picker:focus {
+  background: rgba(70, 76, 92, 0.9);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 0 3px rgba(59, 158, 255, 0.15);
+}
+
+.register-form-section .ant-input-affix-wrapper {
+  background: rgba(60, 66, 82, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.register-form-section .ant-input-affix-wrapper:hover,
+.register-form-section .ant-input-affix-wrapper:focus,
+.register-form-section .ant-input-affix-wrapper-focused {
+  background: rgba(70, 76, 92, 0.9);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 0 3px rgba(59, 158, 255, 0.15);
+}
+
+.register-form-section .ant-input-prefix,
+.register-form-section .ant-input-suffix,
+.register-form-section .ant-picker-suffix {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.register-form-section .ant-input-prefix {
+  margin-right: 12px;
+}
+
+/* Radio buttons */
+.register-form-section .ant-radio-wrapper {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 8px 16px;
+  background: rgba(60, 66, 82, 0.5);
+  border-radius: 8px;
+  margin-right: 10px;
+  transition: all 0.3s;
+}
+
+.register-form-section .ant-radio-wrapper:hover {
+  background: rgba(92, 70, 70, 0.7);
+}
+
+.register-form-section .ant-radio-inner {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 0, 0, 0.3);
+}
+
+.register-form-section .ant-radio-checked .ant-radio-inner {
+  background: #ff3b3b;
+  border-color: #00366d;
+}
+
+.register-form-section .ant-radio-checked .ant-radio-inner::after {
+  background-color: #fff;
+}
+
+/* DatePicker */
+.register-form-section .ant-picker {
+  width: 100%;
+}
+
+.register-form-section .ant-picker-input>input {
+  color: #fff;
+}
+
+/* Form Actions */
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-secondary {
+  flex: 1;
+  height: 56px !important;
+  background: rgba(60, 66, 82, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  border-radius: 50px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s !important;
+}
+
+.btn-secondary:hover {
+  background: rgba(70, 76, 92, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-primary {
+  flex: 1.2;
+  height: 56px !important;
+  background: linear-gradient(135deg, #f0d25c 0%, #e50914 50%, #b30420 100%) !important;
+  background-size: 200% 200% !important;
+  background-position: 0% 50% !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 50px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 24px rgba(59, 158, 255, 0.4) !important;
+  transition: background-position 0.8s ease, box-shadow 0.8s ease !important;
+}
+
+.btn-primary:hover {
+  background-position: 100% 50% !important;
+  box-shadow: 0 12px 32px rgba(255, 120, 120, 0.4) !important;
+}
+
+
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.login-link a {
+  color: #3B9EFF;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.login-link a:hover {
+  color: #2D7FDB;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .register-container {
+    grid-template-columns: 1fr;
+  }
+
+  .register-banner {
+    display: none;
+  }
+
+  .register-form-section {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .register-form-section {
+    padding: 30px 20px;
+  }
+
+  .register-form-wrapper {
+    max-width: 100%;
+  }
+
+  .register-header h2 {
+    font-size: 28px !important;
+  }
+}

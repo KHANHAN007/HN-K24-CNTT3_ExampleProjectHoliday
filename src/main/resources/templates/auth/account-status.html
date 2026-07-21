@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${title} + ' - NCC Cinema'">Tài khoản không khả dụng - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <section class="auth-status-page">
+        <div class="auth-status-card">
+            <div class="auth-status-icon">!</div>
+            <p class="auth-status-eyebrow">Không thể đăng nhập</p>
+            <h1 th:text="${title}">Tài khoản đã bị khóa</h1>
+            <p class="auth-status-message" th:text="${message}">
+                Tài khoản của bạn hiện không thể đăng nhập.
+            </p>
+
+            <div class="auth-status-info" th:if="${email != null and !email.isBlank()}">
+                <span>Email tài khoản</span>
+                <strong th:text="${email}">user@example.com</strong>
+            </div>
+
+            <div class="auth-status-contact">
+                <span>Vui lòng liên hệ quản trị viên để được hỗ trợ:</span>
+                <a th:href="'mailto:' + ${supportEmail}" th:text="${supportEmail}">admin@ncccinema.com</a>
+            </div>
+
+            <div class="auth-status-actions">
+                <a class="btn btn-primary" th:href="@{/login}">Quay lại đăng nhập</a>
+                <a class="btn btn-outline-light" th:href="@{/}">Về trang chủ</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

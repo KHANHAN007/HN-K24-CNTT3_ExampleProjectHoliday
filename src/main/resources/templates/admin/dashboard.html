@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Dashboard - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-dashboard">
+        <div class="dashboard-hero">
+            <div>
+                <span class="admin-eyebrow">Cinema Operations</span>
+                <h2 class="dashboard-title">Tổng quan hệ thống</h2>
+                <p class="admin-page-subtitle">Theo dõi phim, đặt vé, doanh thu và hoạt động gần đây trong một bảng điều khiển thống nhất.</p>
+            </div>
+            <div class="dashboard-quick-actions">
+                <a class="btn btn-light" th:href="@{/admin/movies}">Quản lý phim</a>
+                <a class="btn btn-outline-light" th:href="@{/admin/showtimes}">Suất chiếu</a>
+            </div>
+        </div>
+
+        <div class="row g-3 admin-stats-grid">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stats-card stats-card-red">
+                    <div class="stat-icon movies">▣</div>
+                    <div class="stat-label">Tổng phim</div>
+                    <div class="stat-value" th:text="${totalMovies ?: 0}">0</div>
+                    <div class="stat-hint">Kho nội dung</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stats-card stats-card-blue">
+                    <div class="stat-icon bookings">✓</div>
+                    <div class="stat-label">Tổng đặt vé</div>
+                    <div class="stat-value" th:text="${totalBookings ?: 0}">0</div>
+                    <div class="stat-hint">Giao dịch vé</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stats-card stats-card-green">
+                    <div class="stat-icon revenue">$</div>
+                    <div class="stat-label">Doanh thu</div>
+                    <div class="stat-value" th:text="|${#numbers.formatDecimal(totalRevenue ?: 0, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</div>
+                    <div class="stat-hint">Thanh toán hoàn tất</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stats-card stats-card-gold">
+                    <div class="stat-icon users">◎</div>
+                    <div class="stat-label">Người dùng</div>
+                    <div class="stat-value" th:text="${totalUsers ?: 0}">0</div>
+                    <div class="stat-hint">Tài khoản hệ thống</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 admin-dashboard-tables">
+            <div class="col-12 col-lg-8">
+                <div class="dashboard-card">
+                    <div class="admin-card-head">
+                        <div>
+                            <span class="admin-eyebrow">Activity</span>
+                            <div class="admin-card-title">Đặt vé gần đây</div>
+                        </div>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/bookings}">Xem tất cả</a>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <th>Mã đặt vé</th>
+                                    <th>Ghế</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="booking : ${recentBookings}">
+                                    <td th:text="${booking.bookingCode}">BK</td>
+                                    <td th:text="${booking.seatIds != null ? #strings.listJoin(booking.seatIds, ', ') : ''}">A1</td>
+                                    <td th:text="|${#numbers.formatDecimal(booking.totalPrice ?: 0, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                                    <td>
+                                        <span th:switch="${booking.bookingStatus != null ? booking.bookingStatus.name() : 'UNKNOWN'}">
+                                            <span class="ant-tag tag-gold" th:case="'PENDING'">pending</span>
+                                            <span class="ant-tag tag-green" th:case="'PAID'">paid</span>
+                                            <span class="ant-tag tag-red" th:case="'CANCELLED'">cancelled</span>
+                                            <span class="ant-tag" th:case="'FAILED'">failed</span>
+                                            <span class="ant-tag" th:case="*" th:text="${booking.bookingStatus != null ? booking.bookingStatus.name() : 'UNKNOWN'}">status</span>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${recentBookings == null or #lists.isEmpty(recentBookings)}">
+                                    <td colspan="4" class="admin-empty-state">Chưa có booking</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="dashboard-card">
+                    <div class="admin-card-head">
+                        <div>
+                            <span class="admin-eyebrow">Content</span>
+                            <div class="admin-card-title">Phim phổ biến</div>
+                        </div>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <th>Phim</th>
+                                    <th>Thời lượng</th>
+                                    <th>Lượt xem</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="movie : ${popularMovies}">
+                                    <td th:text="${movie.title}">Movie</td>
+                                    <td th:text="|${movie.duration ?: 0} phút|">120 phút</td>
+                                    <td th:text="${movie.views != null ? #numbers.formatInteger(movie.views, 0, 'COMMA') : 0}">0</td>
+                                    <td>
+                                        <span class="ant-tag tag-green" th:if="${movie.status == 'now-showing'}">Đang chiếu</span>
+                                        <span class="ant-tag" th:unless="${movie.status == 'now-showing'}">Sắp chiếu</span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${popularMovies == null or #lists.isEmpty(popularMovies)}">
+                                    <td colspan="4" class="admin-empty-state">Chưa có phim</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+.profile-page {
+  min-height: 100vh;
+  background: #141414;
+  padding: 32px 0;
+}
+
+.profile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.profile-header-card {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h2 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.profile-info .ant-typography {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.profile-page .ant-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-page .ant-tabs-nav {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-page .ant-tabs-tab {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.profile-page .ant-tabs-tab-active {
+  color: #e50914 !important;
+}
+
+.profile-page .ant-tabs-ink-bar {
+  background: #e50914;
+}
+
+.profile-page .ant-descriptions-item-label {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-page .ant-descriptions-item-content {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-page .ant-table {
+  background: transparent;
+}
+
+.profile-page .ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-page .ant-table-tbody > tr > td {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.profile-page .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Xác nhận email - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="auth-result-page">
+        <div class="auth-result ant-result" th:if="${verificationSuccess}">
+            <div class="ant-result-icon success-icon">✓</div>
+            <h2>Xác nhận email thành công!</h2>
+            <div class="auth-result-content">
+                <p th:text="${verificationMessage}">Tài khoản của bạn đã được xác nhận.</p>
+                <p class="auth-result-muted">Bạn có thể đăng nhập để tiếp tục đặt vé.</p>
+            </div>
+            <div class="auth-result-actions">
+                <a class="ant-btn ant-btn-primary"
+                   th:href="${#strings.isEmpty(returnUrl)} ? @{/login} : @{/login(returnUrl=${returnUrl})}">
+                    Đăng nhập
+                </a>
+            </div>
+        </div>
+
+        <div class="auth-result ant-result" th:unless="${verificationSuccess}">
+            <div class="ant-result-icon error-icon">×</div>
+            <h2>Xác nhận email thất bại</h2>
+            <div class="auth-result-content">
+                <p th:text="${verificationMessage}">Token xác nhận không hợp lệ</p>
+            </div>
+            <div class="auth-result-actions">
+                <a class="auth-link"
+                   th:href="${#strings.isEmpty(returnUrl)} ? @{/register} : @{/register(returnUrl=${returnUrl})}">
+                    Đăng ký lại
+                </a>
+                <span> hoặc </span>
+                <a class="auth-link"
+                   th:href="${#strings.isEmpty(returnUrl)} ? @{/login} : @{/login(returnUrl=${returnUrl})}">
+                    Đăng nhập
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

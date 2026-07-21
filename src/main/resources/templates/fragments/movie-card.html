@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="movie-card ant-card" th:fragment="card(movie)">
+    <div class="movie-card-cover">
+        <img th:alt="${movie.title}" th:src="@{${movie.posterUrl}}">
+        <a class="movie-card-cover-link"
+           th:href="@{/movies/{id}(id=${movie.id})}"
+           th:aria-label="|Xem chi tiết ${movie.title}|"></a>
+        <div class="movie-card-overlay">
+            <div class="movie-card-actions">
+                <form th:action="@{/favorites/movies/{id}/toggle(id=${movie.id})}" method="post" class="favorite-inline-form" data-favorite-form>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit"
+                            class="action-button favorite-button"
+                            th:classappend="${favoriteMovieIds != null and favoriteMovieIds.contains(movie.id)} ? ' favorite-active'"
+                            th:title="${favoriteMovieIds != null and favoriteMovieIds.contains(movie.id)} ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'"
+                            th:text="${favoriteMovieIds != null and favoriteMovieIds.contains(movie.id)} ? '♥' : '♡'">♡</button>
+                </form>
+                <button th:if="${movie.trailerUrl != null and !#strings.isEmpty(movie.trailerUrl)}"
+                        type="button"
+                        class="button-play"
+                        data-trailer-button
+                        th:data-trailer-url="${movie.trailerUrl}">▶</button>
+                <a th:unless="${movie.trailerUrl != null and !#strings.isEmpty(movie.trailerUrl)}" class="button-play" th:href="@{/movies/{id}(id=${movie.id})}">▶</a>
+                <a class="action-button info-button" th:href="@{/movies/{id}(id=${movie.id})}">i</a>
+            </div>
+        </div>
+    </div>
+    <div class="ant-card-body">
+        <a th:href="@{/movies/{id}(id=${movie.id})}" class="movie-card-body-link">
+            <div class="movie-info">
+                <span class="movie-info-text" th:text="${movie.genreText}">Drama</span>
+                <span class="movie-info-text" th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'yyyy') : 'Đang cập nhật'}">2024</span>
+            </div>
+            <div class="movie-title" th:text="${movie.title}">Tên phim</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>

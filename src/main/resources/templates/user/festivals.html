@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Liên hoan phim - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="news-page content-page festivals-page">
+        <div class="news-header content-hero">
+            <span class="content-kicker">Festival</span>
+            <h2>Liên hoan phim</h2>
+            <p class="news-subtitle">Không gian tổng hợp sự kiện, tuần phim và hoạt động đặc biệt tại NCC Cinema.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <section class="content-feature-panel">
+                    <span class="content-kicker">Sự kiện nổi bật</span>
+                    <h3>Khám phá các tuần phim và hoạt động điện ảnh mới</h3>
+                    <p>Theo dõi tin tức sự kiện để cập nhật lịch chiếu đặc biệt, ưu đãi thành viên và các hoạt động cộng đồng.</p>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a class="btn ant-btn ant-btn-primary" th:href="@{/news}">Xem tin tức</a>
+                        <a class="btn ant-btn" th:href="@{/promotions}">Xem khuyến mãi</a>
+                    </div>
+                </section>
+            </div>
+            <div class="col-12 col-lg-5">
+                <section class="content-feature-panel">
+                    <span class="content-kicker">Ưu đãi liên quan</span>
+                    <div class="festival-promo-list">
+                        <a th:each="promotion : ${promotions}" th:href="@{/promotions/{id}(id=${promotion.id})}" th:text="${promotion.title}">Khuyến mãi</a>
+                        <span th:if="${promotions == null or #lists.isEmpty(promotions)}">Chưa có ưu đãi sự kiện.</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="content-related" th:if="${news != null and !#lists.isEmpty(news)}">
+            <div class="section-header">
+                <h2 class="section-text">Tin sự kiện</h2>
+                <a th:href="@{/news}" class="view-all-btn">Xem tất cả</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-4" th:each="item : ${news}">
+                    <article class="news-card">
+                        <a th:href="@{/news/{slug}(slug=${item.slug})}" class="news-cover news-cover-small">
+                            <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}" th:src="${item.imageUrl}" th:alt="${item.title}">
+                            <div th:unless="${item.imageUrl != null and !item.imageUrl.isBlank()}" class="content-placeholder">NCC</div>
+                        </a>
+                        <div class="news-content">
+                            <h3 class="news-title"><a th:href="@{/news/{slug}(slug=${item.slug})}" th:text="${item.title}">Tin</a></h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

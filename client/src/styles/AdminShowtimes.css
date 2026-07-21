@@ -1,0 +1,88 @@
+.admin-showtimes-page {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-showtimes-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.admin-showtimes-page .page-header h2 {
+  color: #fff;
+  margin: 0;
+  font-size: 28px;
+}
+
+.admin-showtimes-page .ant-table {
+  background-color: #1f1f1f;
+}
+
+.admin-showtimes-page .ant-table-thead > tr > th {
+  background-color: #262626;
+  color: #fff;
+  border-bottom: 1px solid #434343;
+}
+
+.admin-showtimes-page .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #303030;
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-table-tbody > tr:hover > td {
+  background-color: #262626;
+}
+
+.admin-showtimes-page .ant-modal-content {
+  background-color: #1f1f1f;
+}
+
+.admin-showtimes-page .ant-modal-header {
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #434343;
+}
+
+.admin-showtimes-page .ant-modal-title {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-modal-close-x {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-form-item-label > label {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-input,
+.admin-showtimes-page .ant-select-selector,
+.admin-showtimes-page .ant-picker,
+.admin-showtimes-page .ant-input-number {
+  background-color: #262626 !important;
+  border-color: #434343 !important;
+  color: #fff !important;
+}
+
+.admin-showtimes-page .ant-select-arrow,
+.admin-showtimes-page .ant-picker-suffix {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-pagination {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-pagination-item {
+  background-color: #1f1f1f;
+  border-color: #434343;
+}
+
+.admin-showtimes-page .ant-pagination-item a {
+  color: #fff;
+}
+
+.admin-showtimes-page .ant-pagination-item-active {
+  border-color: #1890ff;
+}

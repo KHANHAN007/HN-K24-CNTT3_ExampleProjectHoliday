@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Phim yêu thích - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="movies-page favorites-page">
+        <div class="movies-header">
+            <h2>Phim yêu thích</h2>
+            <p class="favorites-subtitle">Danh sách phim bạn đã lưu để xem thông tin và đặt vé nhanh hơn.</p>
+        </div>
+
+        <div th:if="${movies.isEmpty()}" class="favorite-empty-state">
+            <h3>Chưa có phim yêu thích</h3>
+            <p>Hãy bấm biểu tượng trái tim ở trang chủ, danh sách phim hoặc chi tiết phim để lưu phim vào đây.</p>
+            <a class="ant-btn ant-btn-primary" th:href="@{/movies}">Khám phá phim</a>
+        </div>
+
+        <div th:unless="${movies.isEmpty()}" class="row g-4 movies-grid">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="movie : ${movies}">
+                <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

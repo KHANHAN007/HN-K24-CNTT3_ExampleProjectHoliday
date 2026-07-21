@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="flashModal">
+    <div class="modal" id="flashModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thông báo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p th:text="${successMessage ?: errorMessage ?: ''}"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal login-required-modal" id="loginRequiredModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ant-modal-content">
+                <button type="button" class="btn-close ant-modal-close" data-bs-dismiss="modal" data-trailer-close aria-label="Close"></button>
+                <div class="login-required-content">
+                    <div class="login-required-icon">⌕</div>
+                    <h2 class="login-required-title">Yêu cầu đăng nhập</h2>
+                    <p class="login-required-message">
+                        Bạn cần đăng nhập để đặt vé xem phim.
+                        Đăng nhập ngay để tiếp tục đặt vé và trải nghiệm dịch vụ tốt nhất!
+                    </p>
+                    <div class="login-required-actions">
+                        <a class="ant-btn ant-btn-primary login-btn" th:href="@{/login}" data-return-url-link>◎ Đăng nhập</a>
+                        <a class="ant-btn register-btn" th:href="@{/register}" data-return-url-link>Đăng ký tài khoản</a>
+                    </div>
+                    <div class="login-required-note">
+                        <p>Chưa có tài khoản? Đăng ký ngay để nhận ưu đãi đặc biệt!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal trailer-modal" id="trailerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content ant-modal-content">
+                <button type="button" class="btn-close ant-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="trailer-container">
+                    <iframe id="trailerFrame"
+                            title="Trailer"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

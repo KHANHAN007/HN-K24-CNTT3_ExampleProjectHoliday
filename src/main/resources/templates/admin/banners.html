@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Banner - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-banners-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Marketing</span>
+                <h2>Quản lý banner trang chủ</h2>
+                <p class="admin-page-subtitle">Điều khiển banner phim, sự kiện, thứ tự hiển thị và trạng thái xuất bản.</p>
+            </div>
+            <div class="admin-page-actions">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bannerModal">+ Thêm Banner</button>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/banners}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Tiêu đề, phim, loại, trạng thái"></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Tìm</button><a class="btn btn-outline-secondary" th:href="@{/admin/banners}">Xóa</a></div>
+            </form>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body overflow-auto">
+            <table class="table table-hover admin-table">
+                <thead><tr><th>Thứ tự</th><th>Preview</th><th>Loại</th><th>Nội dung</th><th>Ngày tạo</th><th>Cập nhật</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:each="banner : ${banners}">
+                    <td th:text="${banner.displayOrder}">1</td>
+                    <td><img th:if="${banner.type == 'event'}" th:src="${banner.imageUrl}" class="admin-banner-thumb" alt="banner"><img th:if="${banner.type == 'movie' and banner.movie != null}" th:src="${banner.displayImageUrl}" class="admin-banner-thumb" alt="banner"></td>
+                    <td><span class="ant-tag" th:classappend="${banner.type == 'movie'} ? ' tag-blue' : ' tag-gold'" th:text="${banner.type == 'movie' ? 'Phim' : 'Sự kiện'}">Phim</span></td>
+                    <td th:text="${banner.type == 'movie' and banner.movie != null ? banner.movie.title : banner.title}">Content</td>
+                    <td th:text="${banner.createdAt != null ? #temporals.format(banner.createdAt.atZone(T(java.time.ZoneId).systemDefault()).toLocalDateTime(), 'dd/MM/yyyy HH:mm') : '-'}">09/05/2026</td>
+                    <td th:text="${banner.updatedAt != null ? #temporals.format(banner.updatedAt.atZone(T(java.time.ZoneId).systemDefault()).toLocalDateTime(), 'dd/MM/yyyy HH:mm') : '-'}">09/05/2026</td>
+                    <td><span class="ant-tag" th:classappend="${banner.status == 'active'} ? ' tag-green' : ' tag-red'" th:text="${banner.status == 'active' ? 'Hiện' : 'Ẩn'}">Hiện</span></td>
+                    <td class="admin-table-actions">
+                        <a class="btn btn-primary btn-sm" th:href="@{/admin/banners(editId=${banner.id})}">Sửa</a>
+                        <form th:action="@{/admin/banners/{id}/delete(id=${banner.id})}" method="post" data-confirm="Bạn có chắc muốn xóa banner này?">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/banners')}"></div>
+        </div>
+
+        <div class="modal" id="bannerModal" tabindex="-1" th:classappend="${openBannerModal} ? ' show'">
+            <div class="modal-dialog"><div class="modal-content">
+                <form th:action="@{/admin/banners/save}" th:object="${bannerForm}" method="post" enctype="multipart/form-data" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="modal-header"><h5 th:text="${bannerForm.id == null ? 'Thêm Banner mới' : 'Sửa Banner'}">Banner</h5><a class="btn-close" th:href="@{/admin/banners}"></a></div>
+                    <div class="modal-body">
+                        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"><div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Lỗi</div></div>
+                        <div class="mb-3"><label class="form-label">Loại Banner</label><select class="form-select" th:field="*{type}" th:errorclass="is-invalid" data-banner-type-select><option value="movie">Banner Phim</option><option value="event">Banner Sự kiện</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></div></div>
+                        <div class="mb-3" data-banner-field="movie"><label class="form-label">Chọn Phim</label><select class="form-select" th:field="*{movieId}" th:errorclass="is-invalid" data-banner-movie-select><option value="">Không chọn</option><option th:each="movie : ${movies}" th:value="${movie.id}" th:text="${movie.title}" th:data-image-url="${movie.bannerUrl != null && !movie.bannerUrl.isBlank() ? movie.bannerUrl : movie.posterUrl}">Movie</option></select><img class="admin-form-preview admin-form-preview-banner mt-2 d-none" data-banner-movie-preview alt="Ảnh phim"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('movieBannerValid')}" th:errors="*{movieBannerValid}"></div></div>
+                        <div class="mb-3" data-banner-field="event"><label class="form-label">Tiêu đề sự kiện</label><input class="form-control" th:field="*{title}" th:errorclass="is-invalid" placeholder="VD: Liên hoan phim Quốc tế Hà Nội"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div></div>
+                        <div class="mb-3" data-banner-field="event"><label class="form-label">Hình ảnh sự kiện</label><input type="hidden" th:field="*{imageUrl}"><input type="file" name="imageFile" class="form-control" accept="image/*" data-admin-file-preview-input="imageFile"><img class="admin-form-preview admin-form-preview-banner mt-2" data-admin-file-preview="imageFile" th:classappend="${bannerForm.imageUrl == null or bannerForm.imageUrl.isBlank()} ? ' d-none' : ''" th:src="${bannerForm.imageUrl}" alt="Banner preview"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}"></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('eventBannerValid')}" th:errors="*{eventBannerValid}"></div></div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6"><label class="form-label">Thứ tự</label><input type="number" class="form-control" th:field="*{displayOrder}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('displayOrder')}" th:errors="*{displayOrder}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Trạng thái</label><select class="form-select" th:field="*{status}" th:errorclass="is-invalid"><option value="active">Hiện</option><option value="inactive">Ẩn</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><a class="btn btn-outline-light" th:href="@{/admin/banners}">Hủy</a><button class="btn btn-primary" type="submit">Lưu</button></div>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

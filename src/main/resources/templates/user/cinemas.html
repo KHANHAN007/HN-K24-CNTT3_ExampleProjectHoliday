@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Rạp chiếu - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="cinemas-page">
+        <div class="cinemas-header">
+            <h2>Hệ Thống Rạp Chiếu</h2>
+            <p class="cinemas-subtitle">Khám phá <span th:text="${cinemas.size()}">0</span> rạp chiếu phim hiện đại trên toàn quốc</p>
+            <form class="cinemas-search" th:action="@{/cinemas}" method="get">
+                <input class="form-control" name="search" th:value="${search}" placeholder="Tìm kiếm rạp chiếu theo tên, địa điểm...">
+            </form>
+        </div>
+        <div th:if="${cinemas.isEmpty()}" class="text-center py-4">Không tìm thấy rạp chiếu</div>
+        <div class="row g-4 cinemas-grid" th:unless="${cinemas.isEmpty()}">
+            <div class="col-12 col-md-6 col-lg-4" th:each="cinema : ${cinemas}">
+                <div class="cinema-card card">
+                    <div class="cinema-cover">
+                        <img th:alt="${cinema.name}" th:src="|https://picsum.photos/seed/${cinema.id}/600/300|">
+                        <span class="cinema-badge ant-tag tag-gold" th:if="${cinema.facilities.contains('IMAX')}">✓ IMAX</span>
+                    </div>
+                    <div class="card-body cinema-info">
+                        <h4 class="cinema-name" th:text="${cinema.name}">Cinema</h4>
+                        <div class="cinema-details">
+                            <div class="detail-item">⌖ <span th:text="${cinema.address}">Address</span></div>
+                            <div class="detail-item text-muted" th:text="${cinema.city}">City</div>
+                            <div class="detail-item" th:if="${cinema.phone}">☎ <span th:text="${cinema.phone}">Phone</span></div>
+                        </div>
+                        <div class="cinema-facilities">
+                            <span class="ant-tag tag-blue" th:each="facility : ${cinema.facilities}" th:text="${facility}">IMAX</span>
+                        </div>
+                        <div class="cinema-screens text-muted">Rạp chiếu phim hiện đại</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${newsItem.title + ' - NCC Cinema'}">Tin tức - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <article class="news-page content-page news-detail-page">
+        <a class="content-back-link" th:href="@{/news}">← Quay lại tin tức</a>
+        <header class="news-detail-hero">
+            <div>
+                <span class="content-kicker" th:text="${newsItem.category ?: 'Tin tức'}">Tin tức</span>
+                <h1 th:text="${newsItem.title}">Tiêu đề tin tức</h1>
+                <div class="news-meta news-detail-meta">
+                    <span class="meta-item" th:text="${newsItem.author ?: 'NCC Cinema'}">NCC Cinema</span>
+                    <span class="meta-item" th:text="${newsItem.publishDate != null ? #temporals.format(newsItem.publishDate, 'dd/MM/yyyy HH:mm') : ''}">09/05/2026</span>
+                    <span class="meta-item" th:text="|${newsItem.views ?: 0} lượt xem|">0 lượt xem</span>
+                </div>
+            </div>
+        </header>
+
+        <img th:if="${newsItem.imageUrl != null and !newsItem.imageUrl.isBlank()}" class="news-detail-image" th:src="${newsItem.imageUrl}" th:alt="${newsItem.title}">
+
+        <section class="news-detail-body">
+            <p class="news-detail-summary" th:if="${newsItem.summary != null and !newsItem.summary.isBlank()}" th:text="${newsItem.summary}">Tóm tắt</p>
+            <div class="news-detail-content" th:text="${newsItem.content}">Nội dung</div>
+        </section>
+
+        <section class="content-related" th:if="${relatedNews != null and !#lists.isEmpty(relatedNews)}">
+            <div class="section-header">
+                <h2 class="section-text">Tin liên quan</h2>
+                <a th:href="@{/news}" class="view-all-btn">Xem tất cả</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-4" th:each="item : ${relatedNews}">
+                    <article class="news-card">
+                        <a th:href="@{/news/{slug}(slug=${item.slug})}" class="news-cover news-cover-small">
+                            <img th:if="${item.imageUrl != null and !item.imageUrl.isBlank()}" th:src="${item.imageUrl}" th:alt="${item.title}">
+                            <div th:unless="${item.imageUrl != null and !item.imageUrl.isBlank()}" class="content-placeholder">NCC</div>
+                        </a>
+                        <div class="news-content">
+                            <h3 class="news-title"><a th:href="@{/news/{slug}(slug=${item.slug})}" th:text="${item.title}">Tin</a></h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </article>
+</main>
+</body>
+</html>

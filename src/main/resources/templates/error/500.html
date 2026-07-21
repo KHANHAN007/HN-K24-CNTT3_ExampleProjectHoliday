@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Lỗi hệ thống - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-result">
+                        <div class="ant-result-icon success-icon">500</div>
+                        <h2>Lỗi hệ thống</h2>
+                        <p th:text="${message ?: errorMessage ?: 'Hệ thống đang gặp sự cố. Vui lòng thử lại sau.'}">Hệ thống đang gặp sự cố.</p>
+                        <div class="success-actions">
+                            <a class="ant-btn" th:href="@{/}">Về trang chủ</a>
+                            <a class="ant-btn ant-btn-primary" th:href="@{/movies}">Danh sách phim</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

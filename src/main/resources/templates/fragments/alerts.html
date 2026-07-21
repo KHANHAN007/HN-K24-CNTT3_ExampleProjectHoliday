@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="app-flash" th:fragment="alerts">
+    <div class="custom-alert-stack" th:if="${successMessage != null or errorMessage != null}">
+        <div class="custom-alert custom-alert-success" th:if="${successMessage}">
+            <span class="custom-alert-icon">✓</span>
+            <div class="custom-alert-content">
+                <strong>Thành công</strong>
+                <span th:text="${successMessage}">Thao tác thành công</span>
+            </div>
+            <button type="button" class="custom-alert-close" data-custom-alert-close aria-label="Đóng">×</button>
+        </div>
+        <div class="custom-alert custom-alert-danger" th:if="${errorMessage}">
+            <span class="custom-alert-icon">!</span>
+            <div class="custom-alert-content">
+                <strong>Không thể thực hiện</strong>
+                <span th:text="${errorMessage}">Có lỗi xảy ra</span>
+            </div>
+            <button type="button" class="custom-alert-close" data-custom-alert-close aria-label="Đóng">×</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('[data-custom-alert-close]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const alert = button.closest('.custom-alert');
+                    if (alert) alert.remove();
+                });
+            });
+
+            window.setTimeout(function () {
+                document.querySelectorAll('.custom-alert').forEach(function (alert) {
+                    alert.classList.add('custom-alert-hiding');
+                    window.setTimeout(function () {
+                        alert.remove();
+                    }, 220);
+                });
+            }, 4500);
+        });
+    </script>
+</div>
+</body>
+</html>

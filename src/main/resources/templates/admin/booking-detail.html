@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Chi tiết đặt vé - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-booking-detail-page">
+        <div class="page-header admin-detail-hero">
+            <div>
+                <span class="admin-eyebrow">Booking Detail</span>
+                <h2>Chi tiết đặt vé</h2>
+                <p class="admin-page-subtitle" th:text="|Mã booking ${booking.bookingCode}|">Mã booking BK000001</p>
+            </div>
+            <div class="admin-page-actions">
+                <span class="admin-badge"
+                      th:classappend="${booking.bookingStatus != null ? (booking.bookingStatus.name() == 'PAID' ? ' admin-badge-success' : (booking.bookingStatus.name() == 'CANCELLED' ? ' admin-badge-danger' : (booking.bookingStatus.name() == 'FAILED' ? ' admin-badge-danger' : ' admin-badge-warning'))) : ' admin-badge-warning'}"
+                      th:text="${booking.bookingStatus != null ? (booking.bookingStatus.name() == 'PAID' ? 'Đã thanh toán' : (booking.bookingStatus.name() == 'CANCELLED' ? 'Đã hủy' : (booking.bookingStatus.name() == 'FAILED' ? 'Thất bại' : 'Đang chờ'))) : 'Đang chờ'}">Đã thanh toán</span>
+                <a class="btn btn-outline-secondary" th:href="@{/admin/bookings}">← Quay lại</a>
+            </div>
+        </div>
+
+        <div class="admin-detail-grid">
+            <section class="admin-card admin-detail-card">
+                <div class="admin-card-header">
+                    <div>
+                        <span class="admin-eyebrow">Summary</span>
+                        <div class="admin-card-title">Thông tin đặt vé</div>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-detail-list">
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Mã booking</span>
+                            <span class="admin-detail-value" th:text="${booking.bookingCode}">BK000001</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Khách hàng</span>
+                            <span class="admin-detail-value" th:text="${booking.user != null ? booking.user.fullName : '-'}">Nguyễn Văn A</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Email</span>
+                            <span class="admin-detail-value" th:text="${booking.user != null ? booking.user.email : '-'}">a@example.com</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Điện thoại</span>
+                            <span class="admin-detail-value" th:text="${booking.user != null && booking.user.phone != null ? booking.user.phone : '-'}">0900000000</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Ngày đặt</span>
+                            <span class="admin-detail-value" th:text="${booking.bookingDate != null ? #temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm') : '-'}">08/05/2026 10:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card admin-detail-card-wide">
+                <div class="admin-card-header">
+                    <div>
+                        <span class="admin-eyebrow">Session</span>
+                        <div class="admin-card-title">Phim và suất chiếu</div>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-detail-list">
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Phim</span>
+                            <span class="admin-detail-value" th:text="${booking.showtime != null && booking.showtime.movie != null ? booking.showtime.movie.title : '-'}">Movie</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Rạp</span>
+                            <span class="admin-detail-value" th:text="${booking.showtime != null && booking.showtime.theater != null ? booking.showtime.theater.name : '-'}">Theater</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Phòng chiếu</span>
+                            <span class="admin-detail-value" th:text="${booking.showtime != null && booking.showtime.screen != null ? booking.showtime.screen.name : '-'}">Screen</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Ngày chiếu</span>
+                            <span class="admin-detail-value" th:text="${booking.showtime != null && booking.showtime.date != null ? #temporals.format(booking.showtime.date, 'dd/MM/yyyy') : '-'}">08/05/2026</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Giờ chiếu</span>
+                            <span class="admin-detail-value" th:text="${booking.showtime != null && booking.showtime.time != null ? #temporals.format(booking.showtime.time, 'HH:mm') : '-'}">20:00</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Ghế</span>
+                            <span class="admin-seat-list" th:if="${booking.seatIds != null and !booking.seatIds.isEmpty()}">
+                                <span class="admin-seat-chip" th:each="seat : ${booking.seatIds}" th:text="${seat}">A1</span>
+                            </span>
+                            <span class="admin-detail-value" th:if="${booking.seatIds == null or booking.seatIds.isEmpty()}">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card admin-detail-card">
+                <div class="admin-card-header">
+                    <div>
+                        <span class="admin-eyebrow">Payment</span>
+                        <div class="admin-card-title">Thanh toán</div>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-detail-list">
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Phương thức</span>
+                            <span class="admin-detail-value" th:text="${booking.paymentMethod ?: '-'}">VNPay</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Trạng thái</span>
+                            <span class="admin-badge"
+                                  th:classappend="${booking.paymentStatus != null ? (booking.paymentStatus.name() == 'SUCCESS' ? ' admin-badge-success' : (booking.paymentStatus.name() == 'REFUNDED' ? ' admin-badge-info' : (booking.paymentStatus.name() == 'FAILED' ? ' admin-badge-danger' : ' admin-badge-warning'))) : ' admin-badge-warning'}"
+                                  th:text="${booking.paymentStatus != null ? (booking.paymentStatus.name() == 'SUCCESS' ? 'Thành công' : (booking.paymentStatus.name() == 'REFUNDED' ? 'Hoàn tiền' : (booking.paymentStatus.name() == 'FAILED' ? 'Thất bại' : (booking.paymentStatus.name() == 'CANCELLED' ? 'Đã hủy' : 'Đang chờ')))) : 'Đang chờ'}">SUCCESS</span>
+                        </div>
+                        <div class="admin-detail-item">
+                            <span class="admin-detail-label">Tổng tiền</span>
+                            <span class="admin-detail-value admin-detail-value-lg" th:text="|${#numbers.formatDecimal(booking.totalPrice ?: 0, 0, 'POINT', 0, 'COMMA')} đ|">100.000 đ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card admin-detail-card-wide" th:if="${booking.cancelledAt != null or booking.refundAmount != null}">
+                <div class="admin-card-header">
+                    <div>
+                        <span class="admin-eyebrow">Audit</span>
+                        <div class="admin-card-title">Thông tin hủy/hoàn tiền</div>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-detail-list">
+                        <div class="admin-detail-item" th:if="${booking.cancelledAt != null}">
+                            <span class="admin-detail-label">Hủy lúc</span>
+                            <span class="admin-detail-value" th:text="${#temporals.format(booking.cancelledAt, 'dd/MM/yyyy HH:mm')}">08/05/2026 10:00</span>
+                        </div>
+                        <div class="admin-detail-item" th:if="${booking.refundAmount != null}">
+                            <span class="admin-detail-label">Hoàn tiền</span>
+                            <span class="admin-detail-value" th:text="|${#numbers.formatDecimal(booking.refundAmount, 0, 'POINT', 0, 'COMMA')} đ|">100.000 đ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

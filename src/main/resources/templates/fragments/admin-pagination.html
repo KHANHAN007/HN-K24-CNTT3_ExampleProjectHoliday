@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="admin-pagination" th:fragment="pager(baseUrl)" th:if="${pageData != null and pageData.totalPages > 1}">
+    <div class="admin-pagination-inner">
+        <div class="admin-pagination-info"
+             th:text="|Hiển thị ${pageData.number * pageData.size + 1}-${pageData.number * pageData.size + pageData.numberOfElements} / ${pageData.totalElements}|">
+            Hiển thị 1-10 / 100
+        </div>
+        <nav class="admin-pagination-nav" aria-label="Phân trang admin">
+            <ul class="pagination admin-pagination-list mb-0">
+                <li class="page-item" th:classappend="${pageData.first} ? ' disabled'">
+                    <a class="page-link page-link-direction"
+                       th:href="@{${baseUrl}(page=${pageData.number - 1},size=${pageData.size},q=${q},status=${statusFilter},genreId=${genreFilter},rating=${ratingFilter},movieId=${movieFilter},theaterId=${theaterFilter},date=${dateFilter},bookingStatus=${bookingStatusFilter},paymentStatus=${paymentStatusFilter},role=${roleFilter},membershipLevel=${membershipFilter})}">Trước</a>
+                </li>
+                <li class="page-item"
+                    th:each="pageNumber : ${#numbers.sequence(0, pageData.totalPages - 1)}"
+                    th:classappend="${pageNumber == pageData.number} ? ' active'">
+                    <a class="page-link"
+                       th:href="@{${baseUrl}(page=${pageNumber},size=${pageData.size},q=${q},status=${statusFilter},genreId=${genreFilter},rating=${ratingFilter},movieId=${movieFilter},theaterId=${theaterFilter},date=${dateFilter},bookingStatus=${bookingStatusFilter},paymentStatus=${paymentStatusFilter},role=${roleFilter},membershipLevel=${membershipFilter})}"
+                       th:text="${pageNumber + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${pageData.last} ? ' disabled'">
+                    <a class="page-link page-link-direction"
+                       th:href="@{${baseUrl}(page=${pageData.number + 1},size=${pageData.size},q=${q},status=${statusFilter},genreId=${genreFilter},rating=${ratingFilter},movieId=${movieFilter},theaterId=${theaterFilter},date=${dateFilter},bookingStatus=${bookingStatusFilter},paymentStatus=${paymentStatusFilter},role=${roleFilter},membershipLevel=${membershipFilter})}">Sau</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Phòng Chiếu - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-rooms-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Cinema Setup</span>
+                <h2>Quản lý phòng chiếu</h2>
+                <p class="admin-page-subtitle">Theo dõi cấu hình phòng, số ghế, loại phòng và trạng thái vận hành.</p>
+            </div>
+            <div class="admin-page-actions">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#roomModal">+ Thêm phòng</button>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/rooms}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Phòng, rạp, loại phòng, trạng thái"></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Tìm</button><a class="btn btn-outline-secondary" th:href="@{/admin/rooms}">Xóa</a></div>
+            </form>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body overflow-auto">
+            <table class="table table-hover admin-table">
+                <thead><tr><th>Phòng</th><th>Rạp</th><th>Loại</th><th>Sơ đồ ghế</th><th>Tổng ghế</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+                <tbody>
+                <tr th:each="room : ${rooms}">
+                    <td th:text="${room.name}">Phòng 1</td>
+                    <td th:text="${room.theater != null ? room.theater.name : '-'}">Rạp</td>
+                    <td th:text="${room.type ?: 'Standard'}">Standard</td>
+                    <td th:text="|${room.rows ?: 0} x ${room.seatsPerRow ?: 0}|">10 x 10</td>
+                    <td th:text="${room.totalSeats ?: 0}">100</td>
+                    <td><span class="ant-tag" th:classappend="${room.status == 'active' ? ' tag-green' : ' tag-red'}" th:text="${room.status == 'active' ? 'Hoạt động' : 'Ngừng hoạt động'}">Hoạt động</span></td>
+                    <td class="admin-table-actions">
+                        <a class="btn btn-primary btn-sm" th:href="@{/admin/rooms(editId=${room.id})}">Sửa</a>
+                        <form th:action="@{/admin/rooms/{id}/delete(id=${room.id})}" method="post" data-confirm="Bạn có chắc muốn xóa phòng này?">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${rooms == null or #lists.isEmpty(rooms)}">
+                    <td colspan="7" class="admin-empty-state">Chưa có phòng chiếu</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/rooms')}"></div>
+        </div>
+
+        <div class="modal" id="roomModal" tabindex="-1" th:classappend="${openRoomModal} ? ' show'">
+            <div class="modal-dialog"><div class="modal-content">
+                <form th:action="@{/admin/rooms/save}" th:object="${roomRequest}" method="post" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="modal-header"><h5 th:text="${roomRequest.id == null ? 'Thêm phòng chiếu' : 'Sửa phòng chiếu'}">Phòng chiếu</h5><a class="btn-close" th:href="@{/admin/rooms}"></a></div>
+                    <div class="modal-body">
+                        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"><div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Lỗi</div></div>
+                        <div class="mb-3"><label class="form-label">Rạp</label><select class="form-select" th:field="*{theaterId}" th:errorclass="is-invalid"><option value="">Chọn rạp</option><option th:each="theater : ${theaters}" th:value="${theater.id}" th:text="${theater.name + ' - ' + theater.city}">Rạp</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('theaterId')}" th:errors="*{theaterId}"></div></div>
+                        <div class="mb-3"><label class="form-label">Tên phòng</label><input class="form-control" th:field="*{name}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div></div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6"><label class="form-label">Loại phòng</label><select class="form-select" th:field="*{type}" th:errorclass="is-invalid"><option value="Standard">Standard</option><option value="Premium">Premium</option><option value="IMAX">IMAX</option><option value="4DX">4DX</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Trạng thái</label><select class="form-select" th:field="*{status}" th:errorclass="is-invalid"><option value="active">Hoạt động</option><option value="inactive">Ngừng hoạt động</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Số hàng ghế</label><input type="number" class="form-control" th:field="*{rows}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('rows')}" th:errors="*{rows}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Ghế mỗi hàng</label><input type="number" class="form-control" th:field="*{seatsPerRow}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('seatsPerRow')}" th:errors="*{seatsPerRow}"></div></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><a class="btn btn-outline-light" th:href="@{/admin/rooms}">Hủy</a><button class="btn btn-primary" type="submit">Lưu</button></div>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

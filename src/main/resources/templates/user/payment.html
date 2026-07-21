@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Thanh toán - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-page">
+        <div class="payment-container">
+            <div class="information">
+                <div class="booking-summary-card ant-card">
+                    <div class="ant-card-body">
+                        <span class="information-movie">Thông tin phim</span>
+                        <div class="summary-section">
+                            <strong>Phim:</strong>
+                            <span class="title" th:text="${movie.title}">Tên phim</span>
+                        </div>
+
+                        <div class="summary-col">
+                            <div>
+                                <div class="summary-section">
+                                    <strong>Ngày giờ chiếu</strong>
+                                    <span>
+                                        <span class="summary-time" th:text="${#temporals.format(showtime.time, 'HH:mm')}">10:00</span>
+                                        <span> - </span>
+                                        <span class="summary-date" th:text="${#temporals.format(showtime.date, 'dd/MM/yyyy')}">01/01/2026</span>
+                                    </span>
+                                </div>
+
+                                <div class="summary-section">
+                                    <strong>Định dạng</strong>
+                                    <span class="summary-value" th:text="|${showtime.format} - ${showtime.language}|">2D - Phụ đề Việt</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="summary-section">
+                                    <strong>Ghế</strong>
+                                    <span class="summary-value" th:text="${#strings.listJoin(bookingSession.seatIds, ', ')}">A1</span>
+                                </div>
+                                <div class="summary-section">
+                                    <strong>Phòng chiếu</strong>
+                                    <span class="summary-value" th:text="${showtime.screen.name}">Phòng 1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-summary-card ant-card">
+                    <div class="ant-card-body">
+                        <span class="information-movie">Thông tin thanh toán</span>
+                        <div class="table-payInfo">
+                            <div class="table-payInfo-row1">
+                                <span>Danh mục</span>
+                                <span>Số lượng</span>
+                                <span>Tổng tiền</span>
+                            </div>
+                            <div class="table-payInfo-row2">
+                                <span th:text="|Ghế [${#strings.listJoin(bookingSession.seatIds, ', ')}]|">Ghế [A1]</span>
+                                <span th:text="${#lists.size(bookingSession.seatIds)}">1</span>
+                                <span th:text="|${#numbers.formatDecimal(bookingSession.totalPrice, 0, 'POINT', 0, 'COMMA')}đ|">0đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="payment-method-card ant-card">
+                    <div class="ant-card-body">
+                        <span class="information-movie">Phương thức thanh toán</span>
+                        <form class="ant-form" th:action="@{/payment/confirm}" th:object="${paymentMethodForm}" method="post" novalidate>
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <div class="field-error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+                            <div class="payment-options">
+                                <label class="payment-option ant-radio-button-wrapper">
+                                    <input type="radio" th:field="*{paymentMethod}" value="VietQR">
+                                    <span class="payment-option-content">
+                                        <span class="payment-check"></span>
+                                        <span class="payment-icon">
+                                            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/vietqr.png" alt="VietQR">
+                                        </span>
+                                    </span>
+                                </label>
+                                <label class="payment-option ant-radio-button-wrapper">
+                                    <input type="radio" th:field="*{paymentMethod}" value="VnPay">
+                                    <span class="payment-option-content">
+                                        <span class="payment-check"></span>
+                                        <span class="payment-icon">
+                                            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/Vnpay.png" alt="VNPay">
+                                        </span>
+                                    </span>
+                                </label>
+                                <label class="payment-option ant-radio-button-wrapper">
+                                    <input type="radio" th:field="*{paymentMethod}" value="Viettel Money">
+                                    <span class="payment-option-content">
+                                        <span class="payment-check"></span>
+                                        <span class="payment-icon">
+                                            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/ViettelMoney.png" alt="Viettel Money">
+                                        </span>
+                                    </span>
+                                </label>
+                                <label class="payment-option ant-radio-button-wrapper">
+                                    <input type="radio" th:field="*{paymentMethod}" value="Payoo">
+                                    <span class="payment-option-content">
+                                        <span class="payment-check"></span>
+                                        <span class="payment-icon">
+                                            <img src="https://pub-2507ca1afc7f4c76ae691d1351eca66e.r2.dev/Payoo.png" alt="Payoo">
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="field-error" th:errors="*{paymentMethod}"></div>
+
+                            <div class="payment-cost">
+                                <span class="payment-cost-title">Chi phí</span>
+                                <div class="payment-cost-row">
+                                    <span>Thanh toán</span>
+                                    <strong th:text="|${#numbers.formatDecimal(bookingSession.totalPrice, 0, 'POINT', 0, 'COMMA')}đ|">0đ</strong>
+                                </div>
+                                <div class="payment-cost-row">
+                                    <span>Phí</span>
+                                    <strong>0đ</strong>
+                                </div>
+                                <div class="payment-cost-row">
+                                    <span>Tổng cộng</span>
+                                    <strong th:text="|${#numbers.formatDecimal(bookingSession.totalPrice, 0, 'POINT', 0, 'COMMA')}đ|">0đ</strong>
+                                </div>
+                            </div>
+
+                            <div class="btn-payment">
+                                <button class="ant-btn ant-btn-primary btn-payment-button" type="submit">Thanh toán</button>
+                                <a class="ant-btn btn-payment-back" th:href="@{/booking/{id}(id=${showtime.id})}">Quay lại</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Phim - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-page admin-movies-page">
+        <div class="page-header">
+            <div>
+                <span class="admin-eyebrow">Content</span>
+                <h2>Quản lý phim</h2>
+                <p class="admin-page-subtitle">Quản lý thông tin phim, thể loại, media và trạng thái phát hành.</p>
+            </div>
+            <div class="admin-page-actions">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#movieModal">+ Thêm phim mới</button>
+            </div>
+        </div>
+        <div class="admin-card admin-filter-card">
+            <form class="admin-filter-form" th:action="@{/admin/movies}" method="get">
+                <div class="admin-filter-field-wide"><label class="form-label">Tìm kiếm</label><input class="form-control" type="text" name="q" th:value="${q}" placeholder="Tên phim, đạo diễn, ngôn ngữ"></div>
+                <div class="admin-filter-field"><label class="form-label">Trạng thái</label><select class="form-select" name="status"><option value="">Tất cả</option><option value="now-showing" th:selected="${statusFilter == 'now-showing'}">Đang chiếu</option><option value="coming-soon" th:selected="${statusFilter == 'coming-soon'}">Sắp chiếu</option><option value="ended" th:selected="${statusFilter == 'ended'}">Ngừng chiếu</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Thể loại</label><select class="form-select" name="genreId"><option value="">Tất cả</option><option th:each="genre : ${genres}" th:value="${genre.id}" th:selected="${genreFilter != null and genreFilter == genre.id}" th:text="${genre.name}">Genre</option></select></div>
+                <div class="admin-filter-field"><label class="form-label">Đánh giá</label><select class="form-select" name="rating"><option value="">Tất cả</option><option value="P" th:selected="${ratingFilter == 'P'}">P</option><option value="K" th:selected="${ratingFilter == 'K'}">K</option><option value="T13" th:selected="${ratingFilter == 'T13'}">T13</option><option value="T16" th:selected="${ratingFilter == 'T16'}">T16</option><option value="T18" th:selected="${ratingFilter == 'T18'}">T18</option><option value="C" th:selected="${ratingFilter == 'C'}">C</option></select></div>
+                <div class="admin-filter-actions"><button class="btn btn-primary" type="submit">Lọc</button><a class="btn btn-outline-secondary" th:href="@{/admin/movies}">Xóa lọc</a></div>
+            </form>
+        </div>
+        <div class="admin-card admin-table-card">
+            <div class="admin-card-body table-responsive overflow-auto">
+            <table class="table table-hover admin-table">
+                <thead><tr><th>Poster</th><th>Logo</th><th>Tên phim</th><th>Tên tiếng Anh</th><th>Thể loại</th><th>Thời lượng</th><th>Đánh giá</th><th>Trạng thái</th><th>Ngày phát hành</th><th>Hành động</th></tr></thead>
+                <tbody>
+                <tr th:each="movie : ${movies}">
+                    <td><img th:src="${movie.posterUrl}" alt="poster" class="admin-poster-thumb"></td>
+                    <td>
+                        <img th:if="${movie.logoUrl != null and !movie.logoUrl.isBlank()}" th:src="${movie.logoUrl}" alt="logo" class="admin-movie-logo-thumb">
+                        <span th:unless="${movie.logoUrl != null and !movie.logoUrl.isBlank()}" class="text-muted">-</span>
+                    </td>
+                    <td th:text="${movie.title}">Title</td>
+                    <td th:text="${movie.englishTitle}">English</td>
+                    <td><span class="ant-tag tag-blue" th:each="genre : ${movie.genres}" th:text="${genre.name}">Genre</span></td>
+                    <td th:text="${(movie.duration ?: 0) + ' phút'}">120 phút</td>
+                    <td th:text="${movie.rating}">P</td>
+                    <td>
+                        <span class="ant-tag"
+                              th:classappend="${movie.status == 'now-showing'} ? ' tag-green' : (${movie.status == 'ended'} ? ' tag-red' : ' tag-blue')"
+                              th:text="${movie.status == 'now-showing' ? 'Đang chiếu' : (movie.status == 'ended' ? 'Ngừng chiếu' : 'Sắp chiếu')}">Status</span>
+                    </td>
+                    <td th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'dd/MM/yyyy') : '-'}">Date</td>
+                    <td class="admin-table-actions">
+                        <a class="btn btn-primary btn-sm" th:href="@{/admin/movies(editId=${movie.id})}">Sửa</a>
+                        <form th:action="@{/admin/movies/{id}/delete(id=${movie.id})}" method="post" data-confirm="Bạn có chắc muốn xóa phim này?">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${movies == null or #lists.isEmpty(movies)}">
+                    <td colspan="10" class="admin-empty-state">Chưa có phim</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+            <div th:replace="~{fragments/admin-pagination :: pager('/admin/movies')}"></div>
+        </div>
+
+        <div class="modal" id="movieModal" tabindex="-1" th:classappend="${openMovieModal} ? ' show'">
+            <div class="modal-dialog"><div class="modal-content">
+                <form th:action="@{/admin/movies/save}" th:object="${movieForm}" method="post" enctype="multipart/form-data" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="modal-header"><h5 th:text="${movieForm.id == null ? 'Thêm phim mới' : 'Sửa phim'}">Phim</h5><a class="btn-close" th:href="@{/admin/movies}"></a></div>
+                    <div class="modal-body">
+                        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}"><div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Lỗi</div></div>
+                        <div class="mb-3"><label class="form-label">Tên phim</label><input class="form-control" th:field="*{title}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div></div>
+                        <div class="mb-3"><label class="form-label">Tên tiếng Anh</label><input class="form-control" th:field="*{englishTitle}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('englishTitle')}" th:errors="*{englishTitle}"></div></div>
+                        <div class="mb-3"><label class="form-label">Mô tả</label><textarea class="form-control" th:field="*{description}" th:errorclass="is-invalid"></textarea><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div></div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6"><label class="form-label">Đạo diễn</label><input class="form-control" th:field="*{director}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('director')}" th:errors="*{director}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Diễn viên</label><input class="form-control" th:field="*{castText}" th:errorclass="is-invalid" placeholder="Tên 1, Tên 2"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('castText')}" th:errors="*{castText}"></div></div>
+                            <div class="col-12"><label class="form-label">Thể loại</label><div class="admin-check-tags" th:classappend="${#fields.hasErrors('genreIds')} ? ' is-invalid' : ''"><label class="admin-check-tag" th:each="genre : ${genres}"><input type="checkbox" th:field="*{genreIds}" th:value="${genre.id}"><span th:text="${genre.name}">Genre</span></label></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('genreIds')}" th:errors="*{genreIds}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Thời lượng</label><input type="number" class="form-control" th:field="*{duration}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Đánh giá</label><select class="form-select" th:field="*{rating}" th:errorclass="is-invalid"><option value="P">P</option><option value="K">K</option><option value="T13">T13</option><option value="T16">T16</option><option value="T18">T18</option><option value="C">C</option></select><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></div></div>
+                            <div class="col-12 col-md-4"><label class="form-label">Ngày phát hành</label><input type="date" id="releaseDate" name="releaseDate" class="form-control" th:classappend="${#fields.hasErrors('releaseDate')} ? ' is-invalid' : ''" th:value="${movieForm.releaseDate != null ? #temporals.format(movieForm.releaseDate, 'yyyy-MM-dd') : ''}"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}"></div></div>
+                            <div class="col-12 col-md-6"><label class="form-label">Ngôn ngữ</label><input class="form-control" th:field="*{language}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('language')}" th:errors="*{language}"></div></div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Trạng thái</label>
+                                <select class="form-select" th:field="*{status}" th:errorclass="is-invalid">
+                                    <option value="now-showing" th:disabled="${!movieHasFutureShowtimes}">Đang chiếu</option>
+                                    <option value="coming-soon" th:disabled="${movieHasFutureShowtimes}">Sắp chiếu</option>
+                                    <option value="ended" th:disabled="${movieHasFutureShowtimes}">Ngừng chiếu</option>
+                                </select>
+                                <div class="form-text" th:if="${movieHasFutureShowtimes}">Phim đang có suất chiếu trong thời gian tới nên trạng thái được tự động đặt là Đang chiếu.</div>
+                                <div class="form-text" th:unless="${movieHasFutureShowtimes}">Chưa có suất chiếu tương lai nên phim chỉ có thể là Sắp chiếu hoặc Ngừng chiếu.</div>
+                                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                            </div>
+                            <div class="col-12 col-lg-6"><label class="form-label">Poster</label><input type="hidden" th:field="*{posterUrl}"><input type="file" name="posterFile" class="form-control" accept="image/*" data-admin-file-preview-input="posterFile" th:classappend="${#fields.hasErrors('posterUrl') or #fields.hasErrors('posterValid')} ? ' is-invalid' : ''"><img class="admin-form-preview admin-form-preview-poster mt-2" data-admin-file-preview="posterFile" th:classappend="${movieForm.posterUrl == null or movieForm.posterUrl.isBlank()} ? ' d-none' : ''" th:src="${movieForm.posterUrl}" alt="Poster preview"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('posterUrl')}" th:errors="*{posterUrl}"></div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('posterValid')}" th:errors="*{posterValid}"></div></div>
+                            <div class="col-12 col-lg-6"><label class="form-label">Banner</label><input type="hidden" th:field="*{bannerUrl}"><input type="file" name="bannerFile" class="form-control" accept="image/*" data-admin-file-preview-input="bannerFile"><img class="admin-form-preview admin-form-preview-banner mt-2" data-admin-file-preview="bannerFile" th:classappend="${movieForm.bannerUrl == null or movieForm.bannerUrl.isBlank()} ? ' d-none' : ''" th:src="${movieForm.bannerUrl}" alt="Banner preview"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('bannerUrl')}" th:errors="*{bannerUrl}"></div></div>
+                            <div class="col-12"><label class="form-label">Logo phim</label><input type="hidden" th:field="*{logoUrl}"><input type="file" name="logoFile" class="form-control" accept="image/*" data-admin-file-preview-input="logoFile"><img class="admin-form-preview admin-form-preview-logo mt-2" data-admin-file-preview="logoFile" th:classappend="${movieForm.logoUrl == null or movieForm.logoUrl.isBlank()} ? ' d-none' : ''" th:src="${movieForm.logoUrl}" alt="Logo preview"><div class="form-text">Logo sẽ hiển thị trên banner hero trang chủ thay cho tiêu đề chữ nếu có.</div><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('logoUrl')}" th:errors="*{logoUrl}"></div></div>
+                            <div class="col-12"><label class="form-label">URL Trailer</label><input class="form-control" th:field="*{trailerUrl}" th:errorclass="is-invalid"><div class="invalid-feedback d-block" th:if="${#fields.hasErrors('trailerUrl')}" th:errors="*{trailerUrl}"></div></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><a class="btn btn-outline-light" th:href="@{/admin/movies}">Hủy</a><button class="btn btn-primary" type="submit">Lưu</button></div>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

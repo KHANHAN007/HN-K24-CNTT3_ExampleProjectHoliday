@@ -1,0 +1,86 @@
+.combo-selection {
+  padding: 20px 0;
+}
+
+.combo-card {
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.combo-card:hover {
+  border-color: #e50914;
+  transform: translateY(-2px);
+}
+
+.combo-card.selected {
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.1);
+}
+
+.combo-info {
+  padding: 10px 0;
+}
+
+.combo-info h5 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.combo-description {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.combo-items {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.combo-items li {
+  padding: 3px 0;
+}
+
+.combo-items li:before {
+  content: '✓ ';
+  color: #e50914;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.combo-price {
+  color: #e50914;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.combo-actions {
+  margin-top: 15px;
+}
+
+.quantity-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.combo-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: rgba(229, 9, 20, 0.1);
+  border-radius: 8px;
+  border: 1px solid #e50914;
+}
+
+.combo-total {
+  color: #e50914;
+  font-size: 24px;
+}

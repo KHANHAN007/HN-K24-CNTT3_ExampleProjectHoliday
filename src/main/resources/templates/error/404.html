@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Không tìm thấy trang - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-result">
+                        <div class="ant-result-icon success-icon">404</div>
+                        <h2 th:text="${errorTitle ?: 'Không tìm thấy trang'}">Không tìm thấy trang</h2>
+                        <p th:text="${errorMessage ?: 'Nội dung bạn tìm kiếm không tồn tại hoặc đã bị xóa.'}">
+                            Nội dung bạn tìm kiếm không tồn tại hoặc đã bị xóa.
+                        </p>
+                        <p class="text-muted" th:if="${requestPath != null}" th:text="${requestPath}">/movies/9999</p>
+                        <div class="success-actions">
+                            <a class="ant-btn" th:href="@{/movies}">Danh sách phim</a>
+                            <a class="ant-btn ant-btn-primary" th:href="@{/}">Về trang chủ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

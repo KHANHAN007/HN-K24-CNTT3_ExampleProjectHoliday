@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Phim - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="movies-page">
+        <section class="movies-hero">
+            <div>
+                <span class="movies-kicker">NCC Cinema</span>
+                <h1>Phim</h1>
+                <p>Khám phá phim đang chiếu, phim sắp chiếu và tìm nhanh theo thể loại yêu thích.</p>
+            </div>
+            <div class="movies-hero-actions">
+                <a class="movies-hero-link" th:href="@{/ticket-price}">Giá vé</a>
+                <a class="movies-hero-link movies-hero-link-primary" th:href="@{/cinemas}">Rạp chiếu</a>
+            </div>
+        </section>
+
+        <section class="movies-toolbar">
+            <div class="movies-tabs ant-tabs">
+                <div class="ant-tabs-nav">
+                    <a class="ant-tabs-tab"
+                       th:classappend="${activeStatus == 'now-showing'} ? ' ant-tabs-tab-active'"
+                       th:href="@{/movies(status='now-showing',search=${search},genreId=${selectedGenre})}">
+                        <span class="ant-tabs-tab-btn">Phim đang chiếu</span>
+                    </a>
+                    <a class="ant-tabs-tab"
+                       th:classappend="${activeStatus == 'coming-soon'} ? ' ant-tabs-tab-active'"
+                       th:href="@{/movies(status='coming-soon',search=${search},genreId=${selectedGenre})}">
+                        <span class="ant-tabs-tab-btn">Phim sắp chiếu</span>
+                    </a>
+                </div>
+            </div>
+
+            <form class="movies-filters" th:action="@{/movies}" method="get">
+                <input type="hidden" name="status" th:value="${activeStatus}">
+                <div class="movies-filter-field movies-filter-search">
+                    <label>Tìm kiếm</label>
+                    <input class="ant-input movies-search-input" name="search" th:value="${search}" placeholder="Tên phim, đạo diễn, diễn viên...">
+                </div>
+                <div class="movies-filter-field">
+                    <label>Thể loại</label>
+                    <select class="ant-select movies-genre-select" name="genreId">
+                        <option value="">Tất cả thể loại</option>
+                        <option th:each="genre : ${genres}" th:value="${genre.id}" th:selected="${genre.id == selectedGenre}" th:text="${genre.name}">Drama</option>
+                    </select>
+                </div>
+                <div class="movies-filter-field">
+                    <label>Ngày</label>
+                    <input class="ant-input movies-date-input" type="date" th:value="${today}">
+                </div>
+                <div class="movies-filter-actions">
+                    <button class="ant-btn ant-btn-primary" type="submit">Tìm</button>
+                    <a class="ant-btn movies-clear-btn" th:href="@{/movies(status=${activeStatus})}">Xóa lọc</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="movies-results">
+            <div class="movies-results-header">
+                <div>
+                    <span class="movies-kicker" th:text="${activeStatus == 'coming-soon' ? 'Coming soon' : 'Now showing'}">Now showing</span>
+                    <h2 th:text="${activeStatus == 'coming-soon' ? 'Phim sắp chiếu' : 'Phim đang chiếu'}">Phim đang chiếu</h2>
+                </div>
+                <span class="movies-count" th:text="|${#lists.size(movies)} phim|">0 phim</span>
+            </div>
+
+            <div th:if="${movies.isEmpty()}" class="movies-empty-state">
+                <div class="movies-empty-icon">⌕</div>
+                <h3>Không tìm thấy phim</h3>
+                <p>Thử đổi từ khóa, thể loại hoặc chuyển sang danh sách phim khác.</p>
+            </div>
+
+            <div th:unless="${movies.isEmpty()}" class="row g-4 movies-grid">
+                <div class="col-6 col-md-4 col-xl-3 movies-grid-item" th:each="movie : ${movies}">
+                    <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

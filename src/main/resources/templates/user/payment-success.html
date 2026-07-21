@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Đặt vé thành công - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card ant-card">
+                <div class="ant-card-body">
+                    <div class="ant-result ant-result-success">
+                        <div class="ant-result-icon success-icon">✓</div>
+                        <h2>Đặt vé thành công!</h2>
+                        <p th:text="|Mã đặt vé: ${booking.bookingCode}|">Mã đặt vé: BK</p>
+                        <div class="success-actions">
+                            <a class="ant-btn" th:href="@{/}">⌂ Về trang chủ</a>
+                            <a class="ant-btn ant-btn-primary" th:href="@{/my-bookings}">◎ Xem vé của tôi</a>
+                        </div>
+                    </div>
+
+                    <div id="digital-ticket" class="ticket-display">
+                        <div class="digital-ticket-card ant-card">
+                            <div class="ant-card-body">
+                                <div class="ticket-header">
+                                    <div class="ticket-logo">
+                                        <h2>CINEMA BOOKING</h2>
+                                    </div>
+                                    <span class="ant-tag tag-green" th:if="${booking.bookingStatus.name() == 'PAID'}">Đã xác nhận</span>
+                                    <span class="ant-tag tag-gold" th:unless="${booking.bookingStatus.name() == 'PAID'}">Chờ xác nhận</span>
+                                </div>
+
+                                <hr>
+
+                                <div class="ticket-content">
+                                    <div class="ticket-movie-section">
+                                        <img th:src="@{${booking.showtime.movie.posterUrl}}" th:alt="${booking.showtime.movie.title}" class="ticket-poster">
+                                        <div class="ticket-movie-info">
+                                            <h2 class="movie-title" th:text="${booking.showtime.movie.title}">Tên phim</h2>
+                                            <div class="ticket-tags">
+                                                <span class="ant-tag tag-blue" th:text="${booking.showtime.movie.rating != null ? booking.showtime.movie.rating : 'N/A'}">T13</span>
+                                                <span class="ant-tag" th:text="|${booking.showtime.movie.duration} phút|">120 phút</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+
+                                    <div class="ticket-details">
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Mã đặt vé:</strong></span>
+                                            <span class="detail-value booking-code" th:text="${booking.bookingCode}">BK</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Ngày chiếu:</strong></span>
+                                            <span class="detail-value" th:text="${#temporals.format(booking.showtime.date, 'EEEE, dd/MM/yyyy')}">Thứ hai, 01/01/2026</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Giờ chiếu:</strong></span>
+                                            <span class="detail-value" th:text="${#temporals.format(booking.showtime.time, 'HH:mm')}">10:00</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Rạp:</strong></span>
+                                            <span class="detail-value" th:text="${booking.showtime.theater.name}">Rạp</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Địa chỉ:</strong></span>
+                                            <span class="detail-value" th:text="${booking.showtime.theater.address}">Địa chỉ</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Phòng chiếu:</strong></span>
+                                            <span class="detail-value" th:text="|${booking.showtime.screen.name} (${booking.showtime.screen.type})|">Phòng 1</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Ghế:</strong></span>
+                                            <span class="detail-value seats-display">
+                                                <span class="ant-tag tag-blue" th:each="seat : ${booking.seatIds}" th:text="${seat}">A1</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="detail-row total-price">
+                                            <span class="detail-label"><strong>Tổng tiền:</strong></span>
+                                            <span class="detail-value price" th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} đ|">0 đ</span>
+                                        </div>
+
+                                        <div class="detail-row">
+                                            <span class="detail-label"><strong>Thanh toán:</strong></span>
+                                            <span class="ant-tag tag-green" th:if="${booking.paymentStatus.name() == 'SUCCESS'}">Đã thanh toán</span>
+                                            <span class="ant-tag tag-gold" th:unless="${booking.paymentStatus.name() == 'SUCCESS'}">Chưa thanh toán</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr>
+                                <div class="ticket-footer">
+                                    <p class="ticket-note">
+                                        * Vui lòng đến rạp trước giờ chiếu 15 phút<br>
+                                        * Vé không được hoàn lại sau khi đã thanh toán
+                                    </p>
+                                    <button class="ant-btn ant-btn-primary" type="button" data-print-page>Tải vé</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-note">
+                        <p>Email xác nhận đã được gửi đến địa chỉ email của bạn<br>Vui lòng đến rạp trước giờ chiếu 15 phút để làm thủ tục<br>Vé đã mua không thể đổi hoặc hoàn trả</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
